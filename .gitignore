@@ -1,0 +1,61 @@
+# ===== 依赖 =====
+node_modules/
+**/node_modules/
+
+# ===== 构建产物 =====
+.next/
+dist/
+build/
+out/
+dist-ssr/
+*.local
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# ===== 环境变量 / 密钥 =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+keystore.properties
+local.properties
+
+# ===== 日志 =====
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== 系统 / 编辑器 =====
+.DS_Store
+**/.DS_Store
+~$*
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# ===== Android 构建 =====
+.gradle/
+**/.gradle/
+*/build/
+.cxx/
+captures/
+
+# ===== 大体积文件（>5MB 产物/媒体/数据，按需放开） =====
+*.apk
+*.aab
+*.mp4
+*.mov
+*.zip
+*.tar.gz

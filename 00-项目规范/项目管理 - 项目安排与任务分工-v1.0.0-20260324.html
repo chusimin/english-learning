@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目安排与任务分工</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #2d2d2d;
+            --accent: #4a4a4a;
+            --success: #5a5a5a;
+            --warning: #6b6b6b;
+            --info: #7a7a7a;
+            --light: #f5f5f5;
+            --dark: #0d0d0d;
+            --gradient: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3d3d3d 100%);
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--gradient);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: rgba(26, 32, 45, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        .header .subtitle {
+            font-size: 18px;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+        .header .meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        .section {
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            font-size: 28px;
+            color: #ffffff;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(74, 158, 255, 0.3);
+            padding-bottom: 15px;
+        }
+        .section h3 {
+            font-size: 22px;
+            color: #4a9eff;
+            margin: 25px 0 15px 0;
+        }
+        .section h4 {
+            font-size: 18px;
+            color: #ffffff;
+            margin: 20px 0 10px 0;
+        }
+        .section p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .highlight {
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.2) 0%, rgba(74, 158, 255, 0.1) 100%);
+            border-left: 4px solid #4a9eff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight strong {
+            color: #4a9eff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        th {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: #ffffff;
+            font-weight: bold;
+        }
+        tr:hover td {
+            background: rgba(74, 158, 255, 0.1);
+        }
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            color: #d0d0d0;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #4a9eff;
+        }
+        pre {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid rgba(74, 158, 255, 0.3);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: #e0e0e0;
+        }
+        .toc {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .toc h3 {
+            color: #4a9eff;
+            margin-bottom: 15px;
+        }
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 8px 0;
+        }
+        .toc a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .toc a:hover {
+            color: #4a9eff;
+        }
+        .checkbox {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #4a9eff;
+            border-radius: 4px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        @media (max-width: 768px) {
+            .header, .section {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .section h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>网约车司机助手 - 项目安排与任务分工</h1>
+            <div class="subtitle">开发实施阶段任务分配</div>
+            <div class="meta">
+                <span>文档版本：V1.0.0</span>
+                <span>发布日期：2026年3月24日</span>
+                <span>文档类型：项目文档</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="toc">
+                <h3>目录</h3>
+                <ul>
+                    <li><a href="#项目概述">1. 项目概述</a></li>
+                    <li><a href="#项目目标">2. 项目目标</a></li>
+                    <li><a href="#验收标准">3. 验收标准</a></li>
+                    <li><a href="#任务分工">4. 任务分工</a></li>
+                    <li><a href="#时间安排">5. 时间安排</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="项目概述">
+            <h2>1. 项目概述</h2>
+            
+            <table>
+                <tr>
+                    <td><strong>项目名称</strong></td>
+                    <td>网约车司机助手</td>
+                </tr>
+                <tr>
+                    <td><strong>项目阶段</strong></td>
+                    <td>开发实施阶段</td>
+                </tr>
+                <tr>
+                    <td><strong>当前版本</strong></td>
+                    <td>v1.0.0</td>
+                </tr>
+                <tr>
+                    <td><strong>开始日期</strong></td>
+                    <td>2026-03-24</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="项目目标">
+            <h2>2. 项目目标</h2>
+            
+            <ol>
+                <li>完成管理后台真实系统开发（HTML/CSS/JavaScript）</li>
+                <li>完成安卓APP原生开发（Java，获取底层定位功能）</li>
+                <li>所有功能按原型实现</li>
+                <li>通过验收标准</li>
+            </ol>
+        </div>
+
+        <div class="section" id="验收标准">
+            <h2>3. 验收标准</h2>
+            
+            <h3>3.1 功能验收（100%通过）</h3>
+            
+            <h4>管理后台</h4>
+            <ul>
+                <li><span class="checkbox"></span>登录功能正常（用户名/密码/验证码）</li>
+                <li><span class="checkbox"></span>数据统计正常显示（用户数、收入、支出、趋势图）</li>
+                <li><span class="checkbox"></span>用户管理功能完整（列表、筛选、增删改、黑名单）</li>
+                <li><span class="checkbox"></span>里程管理功能完整（列表、筛选、导出）</li>
+                <li><span class="checkbox"></span>收入管理功能完整（列表、筛选、导出）</li>
+                <li><span class="checkbox"></span>充电站管理功能完整（列表、增删改、状态管理）</li>
+                <li><span class="checkbox"></span>投诉入口管理功能完整（列表、增删、状态管理）</li>
+                <li><span class="checkbox"></span>法律咨询功能完整（列表、详情、AI提炼重点、对话记录）</li>
+                <li><span class="checkbox"></span>车辆管理功能完整（列表、增删改、状态管理）</li>
+                <li><span class="checkbox"></span>模型管理功能完整（列表、增删改、状态管理、API配置）</li>
+                <li><span class="checkbox"></span>接口管理功能完整（列表、增删改、状态管理、API配置）</li>
+                <li><span class="checkbox"></span>系统设置功能完整（基本设置、安全设置、密码修改）</li>
+            </ul>
+
+            <h4>安卓APP</h4>
+            <ul>
+                <li><span class="checkbox"></span>首页功能正常（数据统计、快捷入口）</li>
+                <li><span class="checkbox"></span>里程管理功能正常（平台里程、GPS里程、差异计算）</li>
+                <li><span class="checkbox"></span>底层定位功能正常（GPS定位、网络定位、后台定位）</li>
+                <li><span class="checkbox"></span>实时里程计算准确</li>
+                <li><span class="checkbox"></span>收支管理功能正常（列表、筛选、统计）</li>
+                <li><span class="checkbox"></span>充电站管理功能正常（列表、导航）</li>
+                <li><span class="checkbox"></span>投诉管理功能正常（列表、跳转）</li>
+                <li><span class="checkbox"></span>法律咨询功能正常（AI对话、律师求助、历史记录）</li>
+                <li><span class="checkbox"></span>车辆管理功能正常（列表、增删改）</li>
+                <li><span class="checkbox"></span>AI建议功能正常（时段、区域、收入建议）</li>
+                <li><span class="checkbox"></span>个人中心功能正常（用户信息、数据统计、设置）</li>
+            </ul>
+
+            <h3>3.2 性能验收</h3>
+            
+            <h4>管理后台</h4>
+            <ul>
+                <li><span class="checkbox"></span>页面加载时间 < 2秒</li>
+                <li><span class="checkbox"></span>页面切换响应时间 < 500ms</li>
+                <li><span class="checkbox"></span>表格渲染流畅</li>
+                <li><span class="checkbox"></span>无明显卡顿</li>
+            </ul>
+
+            <h4>安卓APP</h4>
+            <ul>
+                <li><span class="checkbox"></span>应用启动时间 < 3秒</li>
+                <li><span class="checkbox"></span>页面切换响应时间 < 300ms</li>
+                <li><span class="checkbox"></span>定位响应时间 < 5秒</li>
+                <li><span class="checkbox"></span>无内存泄漏</li>
+                <li><span class="checkbox"></span>无明显卡顿</li>
+            </ul>
+
+            <h3>3.3 兼容性验收</h3>
+            
+            <h4>管理后台</h4>
+            <ul>
+                <li><span class="checkbox"></span>支持Chrome最新版</li>
+                <li><span class="checkbox"></span>支持Safari最新版</li>
+                <li><span class="checkbox"></span>支持Firefox最新版</li>
+                <li><span class="checkbox"></span>支持Edge最新版</li>
+            </ul>
+
+            <h4>安卓APP</h4>
+            <ul>
+                <li><span class="checkbox"></span>支持Android 8.0+</li>
+                <li><span class="checkbox"></span>适配不同屏幕尺寸</li>
+                <li><span class="checkbox"></span>适配不同分辨率</li>
+            </ul>
+
+            <h3>3.4 安全验收</h3>
+            <ul>
+                <li><span class="checkbox"></span>密码加密存储</li>
+                <li><span class="checkbox"></span>JWT认证正常</li>
+                <li><span class="checkbox"></span>SQL注入防护</li>
+                <li><span class="checkbox"></span>XSS攻击防护</li>
+                <li><span class="checkbox"></span>敏感信息加密传输</li>
+            </ul>
+        </div>
+
+        <div class="section" id="任务分工">
+            <h2>4. 任务分工</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>角色</th>
+                        <th>姓名</th>
+                        <th>职责</th>
+                        <th>任务</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>产品经理 & UI设计师</td>
+                        <td>EssenSong</td>
+                        <td>产品设计、UI设计、交互设计</td>
+                        <td>PRD文档、原型设计、设计规范</td>
+                    </tr>
+                    <tr>
+                        <td>开发工程师</td>
+                        <td>马东西</td>
+                        <td>后端API开发、安卓APP开发</td>
+                        <td>后端API、安卓APP、管理后台</td>
+                    </tr>
+                    <tr>
+                        <td>算法工程师 & 测试工程师</td>
+                        <td>高启强</td>
+                        <td>AI算法、测试计划与执行</td>
+                        <td>AI算法、测试计划、测试用例、测试执行</td>
+                    </tr>
+                    <tr>
+                        <td>运维工程师</td>
+                        <td>油条</td>
+                        <td>服务器运维、部署管理</td>
+                        <td>服务器配置、部署文档、运维手册</td>
+                    </tr>
+                    <tr>
+                        <td>权限管理</td>
+                        <td>柔情</td>
+                        <td>权限配置与管理</td>
+                        <td>权限配置、权限管理</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section" id="时间安排">
+            <h2>5. 时间安排</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>阶段</th>
+                        <th>时间</th>
+                        <th>主要任务</th>
+                        <th>负责人</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>需求分析与设计</td>
+                        <td>2026-03-19 ~ 2026-03-24</td>
+                        <td>PRD文档、原型设计、技术方案</td>
+                        <td>EssenSong</td>
+                    </tr>
+                    <tr>
+                        <td>开发阶段</td>
+                        <td>2026-03-25 ~ 2026-04-15</td>
+                        <td>后端API、安卓APP、管理后台</td>
+                        <td>马东西</td>
+                    </tr>
+                    <tr>
+                        <td>测试阶段</td>
+                        <td>2026-04-16 ~ 2026-04-25</td>
+                        <td>测试用例、测试报告</td>
+                        <td>高启强</td>
+                    </tr>
+                    <tr>
+                        <td>上线部署</td>
+                        <td>2026-04-26 ~ 2026-04-30</td>
+                        <td>生产环境部署、用户培训</td>
+                        <td>油条</td>
+                    </tr>
+                    <tr>
+                        <td>项目验收</td>
+                        <td>2026-05-01 ~ 2026-05-05</td>
+                        <td>验收报告、项目总结</td>
+                        <td>全体成员</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight">
+                <p><strong>重要提醒：</strong></p>
+                <ul>
+                    <li>所有任务必须按时完成</li>
+                    <li>遇到问题必须及时反馈</li>
+                    <li>任务进度必须定期汇报</li>
+                    <li>质量标准必须严格遵守</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>总结</h2>
+            
+            <p>本文档详细描述了网约车司机助手项目的项目安排与任务分工，包括项目目标、验收标准、任务分工和时间安排等内容。所有团队成员必须严格按照分工和时间安排执行，确保项目按时高质量交付。</p>
+            
+            <p><strong>最后更新</strong>: 2026-03-24</p>
+        </div>
+    </div>
+</body>
+</html>

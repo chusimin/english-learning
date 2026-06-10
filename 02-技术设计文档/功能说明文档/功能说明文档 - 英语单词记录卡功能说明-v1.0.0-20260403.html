@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语单词记录卡 - 功能说明文档</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0A66C2 0%, #004182 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        
+        h2 {
+            color: #0A66C2;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E3F2FD;
+        }
+        
+        h3 {
+            color: #333;
+            font-size: 20px;
+            margin: 20px 0 15px 0;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 16px;
+            margin: 15px 0 10px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 10px;
+        }
+        
+        li::before {
+            content: "•";
+            color: #0A66C2;
+            font-weight: bold;
+            position: absolute;
+            left: -10px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #0A66C2;
+        }
+        
+        .feature-card h4 {
+            color: #0A66C2;
+            margin-top: 0;
+        }
+        
+        .process-flow {
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: #0A66C2;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .code-block {
+            background: #f6f8fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .flowchart {
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .highlight {
+            background: #E3F2FD;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .card h4 {
+            color: #0A66C2;
+            margin-top: 0;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px 0;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>英语单词记录卡</h1>
+        <p class="subtitle">功能说明文档</p>
+    </header>
+    
+    <div class="container">
+        <!-- 产品概述 -->
+        <section class="section">
+            <h2>1. 产品概述</h2>
+            <p>英语单词记录卡是一款面向英语学习者的移动应用，通过多种学习模式和对战功能，帮助用户高效记忆和掌握英语单词。</p>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h4>1.1 产品定位</h4>
+                    <ul>
+                        <li><strong>核心目标</strong>：提供高效、有趣的英语单词学习体验</li>
+                        <li><strong>目标用户</strong>：英语学习者（学生、职场人士、出国人员等）</li>
+                        <li><strong>学习场景</strong>：碎片化时间学习、系统学习、考前复习</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>1.2 产品价值</h4>
+                    <ul>
+                        <li><strong>多模式学习</strong>：满足不同用户的学习偏好</li>
+                        <li><strong>游戏化激励</strong>：提高学习积极性和持续性</li>
+                        <li><strong>智能推荐</strong>：基于用户学习数据智能分配单词</li>
+                        <li><strong>社交互动</strong>：通过对战增加学习趣味性</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 核心功能模块 -->
+        <section class="section">
+            <h2>2. 核心功能模块</h2>
+            
+            <h3>2.1 学习模式</h3>
+            
+            <h4>2.1.1 语音模式</h4>
+            
+            <div class="feature-card">
+                <h4>2.1.1.1 发音评测</h4>
+                <p><strong>功能描述</strong>：系统读出单词，用户跟读，系统进行发音评分和纠正</p>
+                <div class="process-flow">
+                    <h5>操作流程：</h5>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">用户进入语音模式 - 发音评测</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">系统显示单词并播放标准发音</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">用户点击"开始录音"按钮</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">用户跟读单词</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">系统停止录音并分析发音</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">系统显示评分结果和发音建议</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">7</div>
+                        <div class="step-content">用户点击"下一个"进入下一个单词</div>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <h5>技术实现</h5>
+                        <p>使用Web Speech API或第三方语音识别服务</p>
+                    </div>
+                    <div class="card">
+                        <h5>评分标准</h5>
+                        <p>发音准确度、语调、语速</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <h4>2.1.1.2 单词听写</h4>
+                <p><strong>功能描述</strong>：系统读出单词，用户根据发音进行拼写</p>
+                <div class="process-flow">
+                    <h5>操作流程：</h5>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">用户进入语音模式 - 单词听写</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">系统播放单词发音</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">用户在输入框中输入单词</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">用户点击"提交"按钮</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">系统判断拼写是否正确</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">显示结果并进入下一个单词</div>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <h5>技术实现</h5>
+                        <p>文本比对算法</p>
+                    </div>
+                    <div class="card">
+                        <h5>辅助功能</h5>
+                        <p>支持重复播放发音</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h4>2.1.2 文字模式</h4>
+            
+            <div class="feature-card">
+                <h4>2.1.2.1 单词选择</h4>
+                <p><strong>功能描述</strong>：根据单词选择正确的释义</p>
+                <div class="process-flow">
+                    <h5>操作流程：</h5>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">用户进入文字模式 - 单词选择</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">系统显示单词和多个选项</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">用户选择认为正确的选项</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">系统判断答案是否正确</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">显示结果并进入下一个单词</div>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <h5>技术实现</h5>
+                        <p>多选项答案判断</p>
+                    </div>
+                    <div class="card">
+                        <h5>难度设置</h5>
+                        <p>根据用户水平自动调整选项相似度</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <h4>2.1.2.2 单词填空</h4>
+                <p><strong>功能描述</strong>：根据上下文填写正确的单词</p>
+                <div class="process-flow">
+                    <h5>操作流程：</h5>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">用户进入文字模式 - 单词填空</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">系统显示包含空白的句子</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">用户在输入框中填写单词</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">用户点击"提交"按钮</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">系统判断答案是否正确</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">显示结果并进入下一个单词</div>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <h5>技术实现</h5>
+                        <p>文本比对算法</p>
+                    </div>
+                    <div class="card">
+                        <h5>辅助功能</h5>
+                        <p>提供首字母提示</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h4>2.2 对战模式</h4>
+            <div class="feature-card">
+                <p><strong>功能描述</strong>：用户可以挑战其他用户，双方从各自的词库中出题，胜利方获得积分</p>
+                <div class="process-flow">
+                    <h5>操作流程：</h5>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">用户点击首页"开始对战"按钮</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">系统匹配对手</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">进入对战准备页面</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">对战开始，双方轮流出题</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">每轮结束后显示当前得分</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">10回合后显示最终结果</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">7</div>
+                        <div class="step-content">胜利方获得积分，失败方扣除积分</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">8</div>
+                        <div class="step-content">用户可以选择再来一局或返回首页</div>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <h5>技术实现</h5>
+                        <ul>
+                            <li>匹配算法：基于积分和在线状态</li>
+                            <li>实时通信：WebSocket</li>
+                            <li>防作弊机制：时间限制、行为检测</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h5>对战规则</h5>
+                        <ul>
+                            <li>每局10回合</li>
+                            <li>每回合30秒答题时间</li>
+                            <li>胜利方获得10积分，失败方扣除5积分</li>
+                            <li>平局不扣分</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h4>2.3 积分系统</h4>
+            <div class="feature-card">
+                <p><strong>功能描述</strong>：用户通过各种方式获得积分，积分可用于对战消耗和解锁高级功能</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>积分获取方式</h4>
+                        <ul>
+                            <li><strong>每日打卡</strong>：+5积分/天</li>
+                            <li><strong>学习10个单词</strong>：+10积分/次</li>
+                            <li><strong>充值</strong>：购买积分</li>
+                            <li><strong>连续打卡奖励</strong>：连续打卡7天额外奖励30积分</li>
+                            <li><strong>对战胜利</strong>：+10积分/局</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>积分使用方式</h4>
+                        <ul>
+                            <li><strong>对战消耗</strong>：每次对战消耗5-10积分</li>
+                            <li><strong>解锁高级功能</strong>：解锁高级词库、学习报告等</li>
+                            <li><strong>积分商城</strong>：兑换学习资源和虚拟物品</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 20px;">
+                    <h4>技术实现</h4>
+                    <ul>
+                        <li>后端数据库记录</li>
+                        <li>前端实时更新</li>
+                        <li>交易记录追踪</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h4>2.4 词库管理</h4>
+            <div class="feature-card">
+                <p><strong>功能描述</strong>：管理系统单词库和用户个人词库</p>
+                <div class="process-flow">
+                    <h5>操作流程：</h5>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">用户进入词库页面</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">选择词库类型（内置词库/个人词库）</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">内置词库：选择不同分类的词库进行学习</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">个人词库：添加、编辑、删除自定义单词</div>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <h4>词库分类</h4>
+                        <h5>内置词库：</h5>
+                        <ul>
+                            <li>基础词汇</li>
+                            <li>考试词汇（中考、高考、四六级、雅思、托福等）</li>
+                            <li>行业词汇</li>
+                            <li>日常用语</li>
+                        </ul>
+                        <h5>个人词库：</h5>
+                        <ul>
+                            <li>自定义单词</li>
+                            <li>收藏单词</li>
+                            <li>错题单词</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>技术实现</h4>
+                        <ul>
+                            <li>数据库存储</li>
+                            <li>分类标签系统</li>
+                            <li>搜索功能</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h4>2.5 学习进度</h4>
+            <div class="feature-card">
+                <p><strong>功能描述</strong>：记录用户学习进度和统计数据</p>
+                <div class="process-flow">
+                    <h5>操作流程：</h5>
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">用户进入学习进度页面</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">查看每日学习任务完成情况</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">查看学习统计数据（学习时长、单词掌握率等）</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">查看打卡记录和连续打卡天数</div>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <h4>统计数据</h4>
+                        <ul>
+                            <li><strong>学习时长</strong>：每日/每周/每月学习时间</li>
+                            <li><strong>单词掌握率</strong>：已掌握单词数/总学习单词数</li>
+                            <li><strong>正确率</strong>：答题正确数/总答题数</li>
+                            <li><strong>连续打卡天数</strong>：当前连续打卡记录</li>
+                            <li><strong>学习趋势</strong>：学习数据变化趋势图表</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>技术实现</h4>
+                        <ul>
+                            <li>数据统计分析</li>
+                            <li>图表可视化</li>
+                            <li>历史数据存储</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 管理后台功能 -->
+        <section class="section">
+            <h2>3. 管理后台功能</h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h4>3.1 用户管理</h4>
+                    <p><strong>功能描述</strong>：管理系统用户信息</p>
+                    <ul>
+                        <li>查看用户列表，支持按条件筛选</li>
+                        <li>查看用户详细信息</li>
+                        <li>编辑用户信息或删除用户</li>
+                    </ul>
+                    <h5>功能细节：</h5>
+                    <ul>
+                        <li>用户列表：显示用户ID、昵称、手机号、注册时间、积分等信息</li>
+                        <li>筛选功能：按注册时间、积分范围、活跃度等筛选</li>
+                        <li>批量操作：批量禁用/启用用户</li>
+                        <li>导出功能：导出用户数据为Excel</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>3.2 单词管理</h4>
+                    <p><strong>功能描述</strong>：管理系统单词库</p>
+                    <ul>
+                        <li>查看单词列表，支持按条件筛选</li>
+                        <li>添加新单词</li>
+                        <li>编辑或删除现有单词</li>
+                        <li>批量导入单词</li>
+                    </ul>
+                    <h5>功能细节：</h5>
+                    <ul>
+                        <li>单词列表：显示单词、释义、音标、例句等信息</li>
+                        <li>分类管理：管理单词分类和标签</li>
+                        <li>批量导入：支持Excel、CSV格式导入</li>
+                        <li>单词审核：新添加单词需要审核</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>3.3 对战管理</h4>
+                    <p><strong>功能描述</strong>：管理用户对战记录和统计数据</p>
+                    <ul>
+                        <li>查看对战记录列表</li>
+                        <li>查看对战详情</li>
+                        <li>分析对战统计数据</li>
+                        <li>监控异常对战行为</li>
+                    </ul>
+                    <h5>功能细节：</h5>
+                    <ul>
+                        <li>对战记录：显示对战双方、时间、结果、积分变化等</li>
+                        <li>对战详情：查看每回合的题目和答案</li>
+                        <li>异常检测：自动检测可疑的对战行为</li>
+                        <li>统计报表：对战频率、胜率分布等</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>3.4 充值管理</h4>
+                    <p><strong>功能描述</strong>：管理用户充值订单</p>
+                    <ul>
+                        <li>查看充值记录列表</li>
+                        <li>查看充值详情</li>
+                        <li>处理退款请求</li>
+                        <li>分析充值统计数据</li>
+                    </ul>
+                    <h5>功能细节：</h5>
+                    <ul>
+                        <li>充值记录：显示订单号、用户、金额、状态、时间等</li>
+                        <li>退款处理：处理用户退款申请</li>
+                        <li>支付渠道管理：配置支付方式</li>
+                        <li>充值统计：充值金额、笔数、用户付费率等</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>3.5 数据分析</h4>
+                    <p><strong>功能描述</strong>：分析系统数据，生成报表</p>
+                    <ul>
+                        <li>选择分析类型（用户分析、学习分析、收入分析）</li>
+                        <li>查看分析结果和图表</li>
+                        <li>导出分析报告</li>
+                    </ul>
+                    <h5>功能细节：</h5>
+                    <ul>
+                        <li>用户分析：活跃用户、留存率、增长趋势</li>
+                        <li>学习分析：学习时长、单词掌握率、错误率分布</li>
+                        <li>收入分析：充值收入、付费用户比例、ARPU</li>
+                        <li>数据导出：支持PDF、Excel格式导出</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 技术实现 -->
+        <section class="section">
+            <h2>4. 技术实现</h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h4>4.1 前端实现</h4>
+                    <ul>
+                        <li><strong>技术栈</strong>：HTML5、CSS3、JavaScript</li>
+                        <li><strong>框架</strong>：响应式设计，适配移动端</li>
+                        <li><strong>交互</strong>：CSS动画、JavaScript事件处理</li>
+                        <li><strong>核心功能</strong>：
+                            <ul>
+                                <li>卡片翻转效果</li>
+                                <li>语音播放和录制</li>
+                                <li>对战匹配和实时通信</li>
+                                <li>动画效果和过渡</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h5>技术细节：</h5>
+                    <ul>
+                        <li><strong>UI框架</strong>：使用Tailwind CSS实现响应式布局</li>
+                        <li><strong>动画库</strong>：使用CSS3 transitions和transforms实现流畅动画</li>
+                        <li><strong>语音处理</strong>：使用Web Speech API进行语音识别和合成</li>
+                        <li><strong>实时通信</strong>：使用WebSocket实现对战实时通信</li>
+                        <li><strong>本地存储</strong>：使用localStorage缓存用户数据</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>4.2 后端实现</h4>
+                    <ul>
+                        <li><strong>技术栈</strong>：Node.js、Express</li>
+                        <li><strong>数据库</strong>：MongoDB</li>
+                        <li><strong>API设计</strong>：RESTful API</li>
+                        <li><strong>核心功能</strong>：
+                            <ul>
+                                <li>用户认证和授权</li>
+                                <li>单词管理和推荐</li>
+                                <li>对战匹配和结果处理</li>
+                                <li>积分管理和充值处理</li>
+                                <li>数据统计和分析</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h5>技术细节：</h5>
+                    <ul>
+                        <li><strong>认证</strong>：使用JWT进行用户认证</li>
+                        <li><strong>数据库</strong>：使用MongoDB存储用户数据和单词库</li>
+                        <li><strong>API</strong>：RESTful API设计，支持JSON格式</li>
+                        <li><strong>实时通信</strong>：使用Socket.IO实现实时对战</li>
+                        <li><strong>支付集成</strong>：集成第三方支付平台</li>
+                        <li><strong>数据缓存</strong>：使用Redis缓存热点数据</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 20px;">
+                <h4>4.3 部署架构</h4>
+                <ul>
+                    <li><strong>服务器</strong>：云服务器</li>
+                    <li><strong>CDN</strong>：静态资源加速</li>
+                    <li><strong>监控</strong>：系统监控和日志分析</li>
+                    <li><strong>安全</strong>：HTTPS、WAF防护</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- 功能流程图 -->
+        <section class="section">
+            <h2>5. 功能流程图</h2>
+            
+            <h3>5.1 学习流程</h3>
+            <div class="flowchart">
+                <p>首页 → 选择学习模式 → 语音模式/文字模式 → 具体学习类型 → 学习完成 → 获得积分 → 首页</p>
+            </div>
+            
+            <h3>5.2 对战流程</h3>
+            <div class="flowchart">
+                <p>首页 → 开始对战 → 匹配对手 → 对战准备 → 开始对战 → 轮流出题 → 判断答案 → 10回合结束 → 显示结果 → 发放积分 → 再来一局/返回首页</p>
+            </div>
+            
+            <h3>5.3 充值流程</h3>
+            <div class="flowchart">
+                <p>首页 → 充值积分 → 选择充值金额 → 确认支付 → 支付成功 → 积分到账 → 首页</p>
+            </div>
+        </section>
+        
+        <!-- 关键功能说明 -->
+        <section class="section">
+            <h2>6. 关键功能说明</h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h4>6.1 语音识别</h4>
+                    <p><strong>技术实现</strong>：使用Web Speech API或第三方语音识别服务</p>
+                    <p><strong>功能特点</strong>：</p>
+                    <ul>
+                        <li>实时语音识别</li>
+                        <li>发音评分</li>
+                        <li>发音纠正建议</li>
+                        <li>支持不同口音</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>6.2 智能单词分配</h4>
+                    <p><strong>技术实现</strong>：基于间隔重复算法和用户学习数据</p>
+                    <p><strong>功能特点</strong>：</p>
+                    <ul>
+                        <li>根据用户掌握程度调整单词出现频率</li>
+                        <li>智能推荐适合用户水平的单词</li>
+                        <li>优先复习遗忘率高的单词</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>6.3 对战匹配</h4>
+                    <p><strong>技术实现</strong>：基于积分和在线状态的匹配算法</p>
+                    <p><strong>功能特点</strong>：</p>
+                    <ul>
+                        <li>优先匹配积分相近的用户</li>
+                        <li>考虑用户在线状态和响应时间</li>
+                        <li>确保匹配过程快速高效</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>6.4 积分系统</h4>
+                    <p><strong>技术实现</strong>：后端数据库记录和前端实时更新</p>
+                    <p><strong>功能特点</strong>：</p>
+                    <ul>
+                        <li>实时积分更新</li>
+                        <li>积分获取和消耗记录</li>
+                        <li>排名系统</li>
+                        <li>积分商城</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 界面设计 -->
+        <section class="section">
+            <h2>7. 界面设计</h2>
+            
+            <h3>7.1 设计风格</h3>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>主色调</h4>
+                    <p>蓝色 (#0A66C2)</p>
+                </div>
+                <div class="card">
+                    <h4>辅助色</h4>
+                    <p>橙色 (#FF8C42)</p>
+                </div>
+                <div class="card">
+                    <h4>中性色</h4>
+                    <p>白色、浅灰、深灰</p>
+                </div>
+                <div class="card">
+                    <h4>设计风格</h4>
+                    <p>商务风格，简约、质感</p>
+                </div>
+                <div class="card">
+                    <h4>字体</h4>
+                    <p>SF Pro Display、PingFang SC</p>
+                </div>
+            </div>
+            
+            <h3>7.2 核心页面</h3>
+            <ul>
+                <li><strong>首页</strong>：学习任务、对战入口、积分显示</li>
+                <li><strong>学习页面</strong>：卡片式布局，支持翻转</li>
+                <li><strong>对战页面</strong>：实时对战界面，显示双方信息</li>
+                <li><strong>词库页面</strong>：分类展示，支持搜索</li>
+                <li><strong>个人中心</strong>：学习统计、设置等</li>
+                <li><strong>管理后台</strong>：数据仪表盘、用户管理、单词管理等</li>
+            </ul>
+        </section>
+        
+        <!-- 性能优化 -->
+        <section class="section">
+            <h2>8. 性能优化</h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h4>8.1 前端优化</h4>
+                    <ul>
+                        <li><strong>资源压缩</strong>：CSS、JavaScript文件压缩</li>
+                        <li><strong>图片优化</strong>：使用适当尺寸和格式的图片</li>
+                        <li><strong>缓存策略</strong>：合理使用浏览器缓存</li>
+                        <li><strong>懒加载</strong>：图片和非关键资源懒加载</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>8.2 后端优化</h4>
+                    <ul>
+                        <li><strong>数据库优化</strong>：索引优化、查询优化</li>
+                        <li><strong>API优化</strong>：响应时间优化、缓存策略</li>
+                        <li><strong>并发处理</strong>：合理的并发控制</li>
+                        <li><strong>服务器优化</strong>：配置优化、负载均衡</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 安全措施 -->
+        <section class="section">
+            <h2>9. 安全措施</h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h4>9.1 前端安全</h4>
+                    <ul>
+                        <li><strong>输入验证</strong>：客户端输入验证</li>
+                        <li><strong>XSS防护</strong>：防止跨站脚本攻击</li>
+                        <li><strong>CSRF防护</strong>：防止跨站请求伪造</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>9.2 后端安全</h4>
+                    <ul>
+                        <li><strong>数据加密</strong>：用户数据和支付信息加密存储</li>
+                        <li><strong>认证授权</strong>：JWT认证、权限控制</li>
+                        <li><strong>SQL注入防护</strong>：参数化查询</li>
+                        <li><strong>API安全</strong>：API密钥管理、请求频率限制</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 兼容性 -->
+        <section class="section">
+            <h2>10. 兼容性</h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h4>10.1 移动端</h4>
+                    <ul>
+                        <li><strong>iOS</strong>：支持iOS 13+</li>
+                        <li><strong>Android</strong>：支持Android 6.0+</li>
+                        <li><strong>分辨率</strong>：适配不同屏幕尺寸</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>10.2 浏览器</h4>
+                    <ul>
+                        <li><strong>Chrome</strong>：支持最新版本</li>
+                        <li><strong>Safari</strong>：支持最新版本</li>
+                        <li><strong>Firefox</strong>：支持最新版本</li>
+                        <li><strong>Edge</strong>：支持最新版本</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>© 2026 英语单词记录卡 - 功能说明文档</p>
+    </footer>
+</body>
+</html>

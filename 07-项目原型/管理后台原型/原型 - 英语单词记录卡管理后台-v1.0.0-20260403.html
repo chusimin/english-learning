@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>英语单词记录卡 - 管理后台</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", 
+                   "Noto Sans SC", "PingFang SC", sans-serif;
+      background: #F3F5F7;
+      color: #1A1A1A;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .admin-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    /* 侧边栏 */
+    .sidebar {
+      width: 240px;
+      background: #FFFFFF;
+      border-right: 1px solid #E0E0E0;
+      padding: 24px 0;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.06);
+    }
+    
+    .sidebar-header {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid #E0E0E0;
+      margin-bottom: 24px;
+    }
+    
+    .sidebar-logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0A66C2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .sidebar-menu {
+      list-style: none;
+    }
+    
+    .menu-item {
+      margin-bottom: 8px;
+    }
+    
+    .menu-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      color: #666666;
+      text-decoration: none;
+      transition: all 0.3s;
+      border-left: 3px solid transparent;
+    }
+    
+    .menu-link:hover {
+      background: #F3F7FF;
+      color: #0A66C2;
+      border-left-color: #0A66C2;
+    }
+    
+    .menu-link.active {
+      background: #F3F7FF;
+      color: #0A66C2;
+      border-left-color: #0A66C2;
+      font-weight: 500;
+    }
+    
+    .menu-icon {
+      font-size: 18px;
+    }
+    
+    /* 主内容区 */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* 顶部导航栏 */
+    .top-nav {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E0E0E0;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+    
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .nav-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+    
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .search-box {
+      position: relative;
+    }
+    
+    .search-input {
+      width: 240px;
+      height: 36px;
+      background: #F3F5F7;
+      border: 1px solid #E0E0E0;
+      border-radius: 18px;
+      padding: 0 16px 0 40px;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      border-color: #0A66C2;
+      width: 300px;
+    }
+    
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999999;
+      font-size: 14px;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0A66C2 0%, #004182 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .user-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1A1A1A;
+    }
+    
+    /* 内容区域 */
+    .content {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    
+    /* 内容页面 */
+    .page {
+      display: none;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    /* 统计卡片 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    
+    .stat-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    
+    .stat-icon.users {
+      background: #E8F5E9;
+      color: #4CAF50;
+    }
+    
+    .stat-icon.words {
+      background: #E3F2FD;
+      color: #2196F3;
+    }
+    
+    .stat-icon.battles {
+      background: #FFF3E0;
+      color: #FF9800;
+    }
+    
+    .stat-icon.income {
+      background: #F3E5F5;
+      color: #9C27B0;
+    }
+    
+    .stat-title {
+      font-size: 14px;
+      color: #666666;
+      margin-bottom: 4px;
+    }
+    
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+    
+    .stat-change {
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    
+    .stat-change.positive {
+      color: #4CAF50;
+    }
+    
+    .stat-change.negative {
+      color: #F44336;
+    }
+    
+    /* 数据表格 */
+    .data-section {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 24px;
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+    
+    .section-actions {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn-primary {
+      background: #0A66C2;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #004182;
+      transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+      background: #F3F5F7;
+      color: #1A1A1A;
+      border: 1px solid #E0E0E0;
+    }
+    
+    .btn-secondary:hover {
+      background: #E8ECEF;
+    }
+    
+    /* 表格样式 */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .data-table th {
+      background: #F3F5F7;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: #666666;
+      border-bottom: 2px solid #E0E0E0;
+    }
+    
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #E0E0E0;
+      font-size: 14px;
+      color: #1A1A1A;
+    }
+    
+    .data-table tr:hover {
+      background: #F9FAFB;
+    }
+    
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    
+    .status-active {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+    
+    .status-inactive {
+      background: #FFEBEE;
+      color: #C62828;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .btn-action {
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+      border: 1px solid #E0E0E0;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn-action:hover {
+      background: #F3F5F7;
+    }
+    
+    .btn-edit {
+      color: #0A66C2;
+      border-color: #0A66C2;
+    }
+    
+    .btn-delete {
+      color: #F44336;
+      border-color: #F44336;
+    }
+    
+    /* 分页 */
+    .pagination {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    
+    .page-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #E0E0E0;
+      background: white;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    
+    .page-btn:hover {
+      border-color: #0A66C2;
+      color: #0A66C2;
+    }
+    
+    .page-btn.active {
+      background: #0A66C2;
+      color: white;
+      border-color: #0A66C2;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 1200px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 200px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .search-input {
+        width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          📚 单词卡管理后台
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="menu-item">
+          <a href="#" class="menu-link active" data-page="dashboard">
+            <span class="menu-icon">📊</span>
+            <span>仪表盘</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="users">
+            <span class="menu-icon">👥</span>
+            <span>用户管理</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="words">
+            <span class="menu-icon">📝</span>
+            <span>单词管理</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="battles">
+            <span class="menu-icon">⚔️</span>
+            <span>对战管理</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="recharge">
+            <span class="menu-icon">💰</span>
+            <span>充值管理</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="analytics">
+            <span class="menu-icon">📈</span>
+            <span>数据分析</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="settings">
+            <span class="menu-icon">⚙️</span>
+            <span>系统设置</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+    
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- 顶部导航 -->
+      <nav class="top-nav">
+        <div class="nav-left">
+          <div class="nav-title">仪表盘</div>
+        </div>
+        <div class="nav-right">
+          <div class="search-box">
+            <input type="text" class="search-input" placeholder="搜索...">
+            <span class="search-icon">🔍</span>
+          </div>
+          <div class="user-info">
+            <div class="user-avatar">管</div>
+            <div class="user-name">管理员</div>
+          </div>
+        </div>
+      </nav>
+      
+      <!-- 内容区域 -->
+      <div class="content">
+        <!-- 仪表盘页面 -->
+        <div class="page active" id="dashboard">
+          <!-- 统计卡片 -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-header">
+                <div>
+                  <div class="stat-title">总用户数</div>
+                  <div class="stat-value">12,580</div>
+                </div>
+                <div class="stat-icon users">👥</div>
+              </div>
+              <div class="stat-change positive">↑ 12.5% 较上月</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-header">
+                <div>
+                  <div class="stat-title">单词总量</div>
+                  <div class="stat-value">25,680</div>
+                </div>
+                <div class="stat-icon words">📝</div>
+              </div>
+              <div class="stat-change positive">↑ 5.2% 较上月</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-header">
+                <div>
+                  <div class="stat-title">对战次数</div>
+                  <div class="stat-value">8,920</div>
+                </div>
+                <div class="stat-icon battles">⚔️</div>
+              </div>
+              <div class="stat-change positive">↑ 18.3% 较上月</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-header">
+                <div>
+                  <div class="stat-title">充值收入</div>
+                  <div class="stat-value">¥12,580</div>
+                </div>
+                <div class="stat-icon income">💰</div>
+              </div>
+              <div class="stat-change positive">↑ 25.7% 较上月</div>
+            </div>
+          </div>
+          
+          <!-- 最近用户 -->
+          <div class="data-section">
+            <div class="section-header">
+              <h2 class="section-title">最近注册用户</h2>
+              <div class="section-actions">
+                <button class="btn btn-primary">
+                  <span>📥</span>
+                  <span>导出数据</span>
+                </button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>用户ID</th>
+                  <th>用户名</th>
+                  <th>注册时间</th>
+                  <th>积分</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>U12580</td>
+                  <td>张三</td>
+                  <td>2026-04-04 14:30</td>
+                  <td>1250</td>
+                  <td><span class="status-badge status-active">活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>U12579</td>
+                  <td>李四</td>
+                  <td>2026-04-04 13:15</td>
+                  <td>850</td>
+                  <td><span class="status-badge status-active">活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>U12578</td>
+                  <td>王五</td>
+                  <td>2026-04-04 11:45</td>
+                  <td>2100</td>
+                  <td><span class="status-badge status-active">活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>U12577</td>
+                  <td>赵六</td>
+                  <td>2026-04-04 10:20</td>
+                  <td>580</td>
+                  <td><span class="status-badge status-inactive">非活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>U12576</td>
+                  <td>孙七</td>
+                  <td>2026-04-04 09:15</td>
+                  <td>1520</td>
+                  <td><span class="status-badge status-active">活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <button class="page-btn">←</button>
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn">→</button>
+            </div>
+          </div>
+          
+          <!-- 最近充值记录 -->
+          <div class="data-section">
+            <div class="section-header">
+              <h2 class="section-title">最近充值记录</h2>
+              <div class="section-actions">
+                <button class="btn btn-primary">
+                  <span>📥</span>
+                  <span>导出数据</span>
+                </button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>订单ID</th>
+                  <th>用户ID</th>
+                  <th>用户名</th>
+                  <th>充值金额</th>
+                  <th>积分数量</th>
+                  <th>充值时间</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ORD20260404001</td>
+                  <td>U12580</td>
+                  <td>张三</td>
+                  <td>¥80</td>
+                  <td>1000</td>
+                  <td>2026-04-04 14:30</td>
+                  <td><span class="status-badge status-active">成功</span></td>
+                </tr>
+                <tr>
+                  <td>ORD20260404002</td>
+                  <td>U12579</td>
+                  <td>李四</td>
+                  <td>¥45</td>
+                  <td>500</td>
+                  <td>2026-04-04 13:15</td>
+                  <td><span class="status-badge status-active">成功</span></td>
+                </tr>
+                <tr>
+                  <td>ORD20260404003</td>
+                  <td>U12578</td>
+                  <td>王五</td>
+                  <td>¥150</td>
+                  <td>2000</td>
+                  <td>2026-04-04 11:45</td>
+                  <td><span class="status-badge status-active">成功</span></td>
+                </tr>
+                <tr>
+                  <td>ORD20260404004</td>
+                  <td>U12577</td>
+                  <td>赵六</td>
+                  <td>¥10</td>
+                  <td>100</td>
+                  <td>2026-04-04 10:20</td>
+                  <td><span class="status-badge status-active">成功</span></td>
+                </tr>
+                <tr>
+                  <td>ORD20260404005</td>
+                  <td>U12576</td>
+                  <td>孙七</td>
+                  <td>¥80</td>
+                  <td>1000</td>
+                  <td>2026-04-04 09:15</td>
+                  <td><span class="status-badge status-active">成功</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <button class="page-btn">←</button>
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn">→</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 用户管理页面 -->
+        <div class="page" id="users">
+          <div class="data-section">
+            <div class="section-header">
+              <h2 class="section-title">用户管理</h2>
+              <div class="section-actions">
+                <button class="btn btn-primary">
+                  <span>➕</span>
+                  <span>添加用户</span>
+                </button>
+                <button class="btn btn-secondary">
+                  <span>📥</span>
+                  <span>批量导入</span>
+                </button>
+                <button class="btn btn-secondary">
+                  <span>📤</span>
+                  <span>导出数据</span>
+                </button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox"></th>
+                  <th>用户ID</th>
+                  <th>用户名</th>
+                  <th>手机号</th>
+                  <th>注册时间</th>
+                  <th>积分</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>U12580</td>
+                  <td>张三</td>
+                  <td>138****1234</td>
+                  <td>2026-04-04 14:30</td>
+                  <td>1250</td>
+                  <td><span class="status-badge status-active">活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>U12579</td>
+                  <td>李四</td>
+                  <td>139****5678</td>
+                  <td>2026-04-04 13:15</td>
+                  <td>850</td>
+                  <td><span class="status-badge status-active">活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>U12578</td>
+                  <td>王五</td>
+                  <td>137****9012</td>
+                  <td>2026-04-04 11:45</td>
+                  <td>2100</td>
+                  <td><span class="status-badge status-active">活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>U12577</td>
+                  <td>赵六</td>
+                  <td>136****3456</td>
+                  <td>2026-04-04 10:20</td>
+                  <td>580</td>
+                  <td><span class="status-badge status-inactive">非活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>U12576</td>
+                  <td>孙七</td>
+                  <td>135****7890</td>
+                  <td>2026-04-04 09:15</td>
+                  <td>1520</td>
+                  <td><span class="status-badge status-active">活跃</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <button class="page-btn">←</button>
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn">→</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 单词管理页面 -->
+        <div class="page" id="words">
+          <div class="data-section">
+            <div class="section-header">
+              <h2 class="section-title">单词管理</h2>
+              <div class="section-actions">
+                <button class="btn btn-primary">
+                  <span>➕</span>
+                  <span>添加单词</span>
+                </button>
+                <button class="btn btn-secondary">
+                  <span>📥</span>
+                  <span>批量导入</span>
+                </button>
+                <button class="btn btn-secondary">
+                  <span>📤</span>
+                  <span>导出数据</span>
+                </button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>单词ID</th>
+                  <th>单词</th>
+                  <th>释义</th>
+                  <th>音标</th>
+                  <th>分类</th>
+                  <th>难度</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>W0001</td>
+                  <td>apple</td>
+                  <td>苹果</td>
+                  <td>/ˈæpl/</td>
+                  <td>基础词汇</td>
+                  <td>初级</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>W0002</td>
+                  <td>banana</td>
+                  <td>香蕉</td>
+                  <td>/bəˈnɑːnə/</td>
+                  <td>基础词汇</td>
+                  <td>初级</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>W0003</td>
+                  <td>computer</td>
+                  <td>电脑</td>
+                  <td>/kəmˈpjuːtə(r)/</td>
+                  <td>科技词汇</td>
+                  <td>中级</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>W0004</td>
+                  <td>university</td>
+                  <td>大学</td>
+                  <td>/ˌjuːnɪˈvɜːsəti/</td>
+                  <td>教育词汇</td>
+                  <td>中级</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>W0005</td>
+                  <td>professional</td>
+                  <td>专业的</td>
+                  <td>/prəˈfeʃənl/</td>
+                  <td>职场词汇</td>
+                  <td>高级</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">编辑</button>
+                      <button class="btn-action btn-delete">删除</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <button class="page-btn">←</button>
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn">→</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 对战管理页面 -->
+        <div class="page" id="battles">
+          <div class="data-section">
+            <div class="section-header">
+              <h2 class="section-title">对战管理</h2>
+              <div class="section-actions">
+                <button class="btn btn-secondary">
+                  <span>📤</span>
+                  <span>导出数据</span>
+                </button>
+                <button class="btn btn-secondary">
+                  <span>🔍</span>
+                  <span>异常检测</span>
+                </button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>对战ID</th>
+                  <th>对战时间</th>
+                  <th>用户A</th>
+                  <th>用户B</th>
+                  <th>得分A</th>
+                  <th>得分B</th>
+                  <th>胜利者</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>B0001</td>
+                  <td>2026-04-04 14:30</td>
+                  <td>张三</td>
+                  <td>李四</td>
+                  <td>8</td>
+                  <td>5</td>
+                  <td>张三</td>
+                  <td><span class="status-badge status-active">已完成</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>B0002</td>
+                  <td>2026-04-04 13:15</td>
+                  <td>王五</td>
+                  <td>赵六</td>
+                  <td>6</td>
+                  <td>6</td>
+                  <td>平局</td>
+                  <td><span class="status-badge status-active">已完成</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>B0003</td>
+                  <td>2026-04-04 11:45</td>
+                  <td>孙七</td>
+                  <td>张三</td>
+                  <td>3</td>
+                  <td>9</td>
+                  <td>张三</td>
+                  <td><span class="status-badge status-active">已完成</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>B0004</td>
+                  <td>2026-04-04 10:20</td>
+                  <td>李四</td>
+                  <td>王五</td>
+                  <td>7</td>
+                  <td>4</td>
+                  <td>李四</td>
+                  <td><span class="status-badge status-active">已完成</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>B0005</td>
+                  <td>2026-04-04 09:15</td>
+                  <td>赵六</td>
+                  <td>孙七</td>
+                  <td>5</td>
+                  <td>8</td>
+                  <td>孙七</td>
+                  <td><span class="status-badge status-active">已完成</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <button class="page-btn">←</button>
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn">→</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 充值管理页面 -->
+        <div class="page" id="recharge">
+          <div class="data-section">
+            <div class="section-header">
+              <h2 class="section-title">充值管理</h2>
+              <div class="section-actions">
+                <button class="btn btn-secondary">
+                  <span>📤</span>
+                  <span>导出数据</span>
+                </button>
+                <button class="btn btn-secondary">
+                  <span>📊</span>
+                  <span>充值统计</span>
+                </button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>订单ID</th>
+                  <th>用户ID</th>
+                  <th>用户名</th>
+                  <th>充值金额</th>
+                  <th>积分数量</th>
+                  <th>支付方式</th>
+                  <th>充值时间</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ORD20260404001</td>
+                  <td>U12580</td>
+                  <td>张三</td>
+                  <td>¥80</td>
+                  <td>1000</td>
+                  <td>微信支付</td>
+                  <td>2026-04-04 14:30</td>
+                  <td><span class="status-badge status-active">成功</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>ORD20260404002</td>
+                  <td>U12579</td>
+                  <td>李四</td>
+                  <td>¥45</td>
+                  <td>500</td>
+                  <td>支付宝</td>
+                  <td>2026-04-04 13:15</td>
+                  <td><span class="status-badge status-active">成功</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>ORD20260404003</td>
+                  <td>U12578</td>
+                  <td>王五</td>
+                  <td>¥150</td>
+                  <td>2000</td>
+                  <td>微信支付</td>
+                  <td>2026-04-04 11:45</td>
+                  <td><span class="status-badge status-active">成功</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>ORD20260404004</td>
+                  <td>U12577</td>
+                  <td>赵六</td>
+                  <td>¥10</td>
+                  <td>100</td>
+                  <td>支付宝</td>
+                  <td>2026-04-04 10:20</td>
+                  <td><span class="status-badge status-inactive">失败</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>ORD20260404005</td>
+                  <td>U12576</td>
+                  <td>孙七</td>
+                  <td>¥80</td>
+                  <td>1000</td>
+                  <td>微信支付</td>
+                  <td>2026-04-04 09:15</td>
+                  <td><span class="status-badge status-active">成功</span></td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-action btn-edit">详情</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <button class="page-btn">←</button>
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn">→</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 数据分析页面 -->
+        <div class="page" id="analytics">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-header">
+                <div>
+                  <div class="stat-title">日活跃用户</div>
+                  <div class="stat-value">2,580</div>
+                </div>
+                <div class="stat-icon users">👥</div>
+              </div>
+              <div class="stat-change positive">↑ 8.5% 较昨日</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-header">
+                <div>
+                  <div class="stat-title">今日学习时长</div>
+                  <div class="stat-value">1,250 小时</div>
+                </div>
+                <div class="stat-icon words">📝</div>
+              </div>
+              <div class="stat-change positive">↑ 12.3% 较昨日</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-header">
+                <div>
+                  <div class="stat-title">今日对战次数</div>
+                  <div class="stat-value">892</div>
+                </div>
+                <div class="stat-icon battles">⚔️</div>
+              </div>
+              <div class="stat-change positive">↑ 15.7% 较昨日</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-header">
+                <div>
+                  <div class="stat-title">今日充值收入</div>
+                  <div class="stat-value">¥1,258</div>
+                </div>
+                <div class="stat-icon income">💰</div>
+              </div>
+              <div class="stat-change positive">↑ 22.5% 较昨日</div>
+            </div>
+          </div>
+          
+          <div class="data-section">
+            <div class="section-header">
+              <h2 class="section-title">用户增长趋势</h2>
+              <div class="section-actions">
+                <button class="btn btn-secondary">
+                  <span>📅</span>
+                  <span>近7天</span>
+                </button>
+                <button class="btn btn-secondary">
+                  <span>📅</span>
+                  <span>近30天</span>
+                </button>
+                <button class="btn btn-secondary">
+                  <span>📅</span>
+                  <span>近90天</span>
+                </button>
+              </div>
+            </div>
+            <div style="height: 300px; background: #F3F5F7; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <p style="color: #999999;">📊 图表区域</p>
+            </div>
+          </div>
+          
+          <div class="data-section">
+            <div class="section-header">
+              <h2 class="section-title">学习数据统计</h2>
+            </div>
+            <div style="height: 300px; background: #F3F5F7; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <p style="color: #999999;">📊 图表区域</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 系统设置页面 -->
+        <div class="page" id="settings">
+          <div class="data-section">
+            <div class="section-header">
+              <h2 class="section-title">系统设置</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+              <div>
+                <h3 style="margin-bottom: 16px; font-size: 16px; font-weight: 600;">基本设置</h3>
+                <div style="margin-bottom: 16px;">
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #666666;">网站标题</label>
+                  <input type="text" style="width: 100%; padding: 8px 12px; border: 1px solid #E0E0E0; border-radius: 8px; font-size: 14px;" value="英语单词记录卡">
+                </div>
+                <div style="margin-bottom: 16px;">
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #666666;">联系邮箱</label>
+                  <input type="email" style="width: 100%; padding: 8px 12px; border: 1px solid #E0E0E0; border-radius: 8px; font-size: 14px;" value="support@example.com">
+                </div>
+                <div style="margin-bottom: 16px;">
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #666666;">客服电话</label>
+                  <input type="tel" style="width: 100%; padding: 8px 12px; border: 1px solid #E0E0E0; border-radius: 8px; font-size: 14px;" value="400-123-4567">
+                </div>
+              </div>
+              <div>
+                <h3 style="margin-bottom: 16px; font-size: 16px; font-weight: 600;">积分设置</h3>
+                <div style="margin-bottom: 16px;">
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #666666;">每日打卡积分</label>
+                  <input type="number" style="width: 100%; padding: 8px 12px; border: 1px solid #E0E0E0; border-radius: 8px; font-size: 14px;" value="5">
+                </div>
+                <div style="margin-bottom: 16px;">
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #666666;">学习10个单词积分</label>
+                  <input type="number" style="width: 100%; padding: 8px 12px; border: 1px solid #E0E0E0; border-radius: 8px; font-size: 14px;" value="10">
+                </div>
+                <div style="margin-bottom: 16px;">
+                  <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #666666;">对战胜利积分</label>
+                  <input type="number" style="width: 100%; padding: 8px 12px; border: 1px solid #E0E0E0; border-radius: 8px; font-size: 14px;" value="10">
+                </div>
+              </div>
+            </div>
+            <div style="margin-top: 24px;">
+              <button class="btn btn-primary">
+                <span>💾</span>
+                <span>保存设置</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <script>
+    // 侧边栏导航切换
+    const menuLinks = document.querySelectorAll('.menu-link');
+    const pages = document.querySelectorAll('.page');
+    
+    menuLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // 移除所有活动状态
+        menuLinks.forEach(l => l.classList.remove('active'));
+        pages.forEach(p => p.classList.remove('active'));
+        
+        // 添加当前活动状态
+        this.classList.add('active');
+        
+        // 更新标题
+        const title = this.querySelector('span:last-child').textContent;
+        document.querySelector('.nav-title').textContent = title;
+        
+        // 显示对应页面
+        const pageId = this.getAttribute('data-page');
+        if (pageId) {
+          const targetPage = document.getElementById(pageId);
+          if (targetPage) {
+            targetPage.classList.add('active');
+          }
+        }
+      });
+    });
+    
+    // 搜索功能
+    const searchInput = document.querySelector('.search-input');
+    searchInput.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') {
+        const keyword = this.value.trim();
+        if (keyword) {
+          alert(`搜索: ${keyword}`);
+        }
+      }
+    });
+    
+    // 按钮点击事件
+    document.querySelectorAll('.btn-action').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const action = this.textContent;
+        const row = this.closest('tr');
+        if (row) {
+          const id = row.querySelector('td:first-child').textContent;
+          
+          if (action === '删除') {
+            if (confirm(`确定要删除 ${id} 吗？`)) {
+              alert(`${id} 已删除`);
+            }
+          } else if (action === '编辑' || action === '详情') {
+            alert(`${action} ${id}`);
+          }
+        }
+      });
+    });
+    
+    // 分页功能
+    document.querySelectorAll('.page-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        if (!this.textContent.match(/[←→]/)) {
+          const pagination = this.closest('.pagination');
+          if (pagination) {
+            pagination.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

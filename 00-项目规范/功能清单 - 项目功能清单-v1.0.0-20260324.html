@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能清单</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #2d2d2d;
+            --accent: #4a4a4a;
+            --success: #5a5a5a;
+            --warning: #6b6b6b;
+            --info: #7a7a7a;
+            --light: #f5f5f5;
+            --dark: #0d0d0d;
+            --gradient: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3d3d3d 100%);
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--gradient);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: rgba(26, 32, 45, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        .header .subtitle {
+            font-size: 18px;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+        .header .meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        .section {
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            font-size: 28px;
+            color: #ffffff;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(74, 158, 255, 0.3);
+            padding-bottom: 15px;
+        }
+        .section h3 {
+            font-size: 22px;
+            color: #4a9eff;
+            margin: 25px 0 15px 0;
+        }
+        .section h4 {
+            font-size: 18px;
+            color: #ffffff;
+            margin: 20px 0 10px 0;
+        }
+        .section p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .highlight {
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.2) 0%, rgba(74, 158, 255, 0.1) 100%);
+            border-left: 4px solid #4a9eff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight strong {
+            color: #4a9eff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        th {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: #ffffff;
+            font-weight: bold;
+        }
+        tr:hover td {
+            background: rgba(74, 158, 255, 0.1);
+        }
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            color: #d0d0d0;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #4a9eff;
+        }
+        pre {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid rgba(74, 158, 255, 0.3);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: #e0e0e0;
+        }
+        .toc {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .toc h3 {
+            color: #4a9eff;
+            margin-bottom: 15px;
+        }
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 8px 0;
+        }
+        .toc a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .toc a:hover {
+            color: #4a9eff;
+        }
+        @media (max-width: 768px) {
+            .header, .section {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .section h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>网约车司机助手 - 功能清单</h1>
+            <div class="subtitle">系统功能模块与功能点清单</div>
+            <div class="meta">
+                <span>文档版本：V1.0.0</span>
+                <span>发布日期：2026年3月24日</span>
+                <span>文档类型：项目文档</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="toc">
+                <h3>目录</h3>
+                <ul>
+                    <li><a href="#APP端功能">1. APP端功能</a></li>
+                    <li><a href="#管理后台功能">2. 管理后台功能</a></li>
+                    <li><a href="#功能优先级">3. 功能优先级</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="APP端功能">
+            <h2>1. APP端功能</h2>
+            
+            <h3>1.1 首页</h3>
+            <ul>
+                <li>数据统计卡片展示</li>
+                <li>快捷功能入口</li>
+                <li>AI建议入口</li>
+            </ul>
+
+            <h3>1.2 里程管理</h3>
+            <ul>
+                <li>平台里程输入</li>
+                <li>GPS里程输入</li>
+                <li>里程差异计算</li>
+                <li>差异结果显示（正常/异常）</li>
+                <li>差异百分比显示</li>
+            </ul>
+
+            <h3>1.3 收支管理</h3>
+            <ul>
+                <li>收入记录列表</li>
+                <li>支出记录列表</li>
+                <li>收支详情查看</li>
+                <li>收支统计图表</li>
+            </ul>
+
+            <h3>1.4 充电站管理</h3>
+            <ul>
+                <li>充电站列表展示</li>
+                <li>充电站详情查看</li>
+                <li>距离显示</li>
+                <li>导航功能</li>
+            </ul>
+
+            <h3>1.5 投诉管理</h3>
+            <ul>
+                <li>投诉入口列表（政府投诉平台、黑猫投诉平台等）</li>
+                <li>添加投诉入口</li>
+                <li>删除投诉入口</li>
+            </ul>
+
+            <h3>1.6 法律咨询</h3>
+            <ul>
+                <li>AI咨询功能（机器人对话）</li>
+                <li>律师求助功能（人工律师服务）</li>
+                <li>咨询历史记录</li>
+                <li>咨询详情查看</li>
+                <li>对话内容打包发送到后台</li>
+            </ul>
+
+            <h3>1.7 车辆管理</h3>
+            <ul>
+                <li>车辆列表展示</li>
+                <li>车辆详情查看</li>
+                <li>添加车辆</li>
+                <li>编辑车辆</li>
+                <li>删除车辆</li>
+            </ul>
+
+            <h3>1.8 AI建议</h3>
+            <ul>
+                <li>最佳接单时段建议</li>
+                <li>最佳接单区域建议</li>
+                <li>收入提升建议</li>
+                <li>刷新建议</li>
+            </ul>
+
+            <h3>1.9 个人中心</h3>
+            <ul>
+                <li>用户信息展示</li>
+                <li>数据统计展示</li>
+                <li>账号管理</li>
+                <li>应用设置</li>
+                <li>服务支持</li>
+                <li>关于信息</li>
+                <li>退出登录</li>
+            </ul>
+
+            <h3>1.10 设置页面</h3>
+            <ul>
+                <li>通知设置（推送通知、收入提醒、订单提醒、系统通知）</li>
+                <li>隐私设置（位置信息、相册）</li>
+                <li>通用设置（语言设置、主题设置、字体大小、清除缓存）</li>
+                <li>其他（给我们评分、检查更新、用户协议、隐私政策）</li>
+            </ul>
+        </div>
+
+        <div class="section" id="管理后台功能">
+            <h2>2. 管理后台功能</h2>
+            
+            <h3>2.1 登录功能</h3>
+            <ul>
+                <li>用户名/密码登录</li>
+                <li>3次密码错误后显示验证码</li>
+                <li>验证码自动生成和刷新</li>
+            </ul>
+
+            <h3>2.2 数据统计</h3>
+            <ul>
+                <li>总用户数统计</li>
+                <li>今日活跃用户统计</li>
+                <li>总收入统计</li>
+                <li>总支出统计</li>
+                <li>用户增长趋势图</li>
+                <li>收支统计图</li>
+            </ul>
+
+            <h3>2.3 用户管理</h3>
+            <ul>
+                <li>用户列表展示</li>
+                <li>黑名单管理</li>
+                <li>用户名筛选</li>
+                <li>手机号筛选</li>
+                <li>添加用户</li>
+                <li>编辑用户</li>
+                <li>删除用户</li>
+                <li>添加黑名单</li>
+                <li>移除黑名单</li>
+            </ul>
+
+            <h3>2.4 里程管理</h3>
+            <ul>
+                <li>里程记录列表</li>
+                <li>用户筛选</li>
+                <li>日期筛选</li>
+                <li>导出数据</li>
+            </ul>
+
+            <h3>2.5 收入管理</h3>
+            <ul>
+                <li>收支记录列表</li>
+                <li>类型筛选（收入/支出）</li>
+                <li>日期筛选</li>
+                <li>导出数据</li>
+            </ul>
+
+            <h3>2.6 充电站管理</h3>
+            <ul>
+                <li>充电站列表</li>
+                <li>添加充电站</li>
+                <li>编辑充电站</li>
+                <li>删除充电站</li>
+                <li>启用/禁用充电站</li>
+            </ul>
+
+            <h3>2.7 投诉管理</h3>
+            <ul>
+                <li>投诉入口列表</li>
+                <li>添加投诉入口</li>
+                <li>编辑投诉入口</li>
+                <li>删除投诉入口</li>
+                <li>启用/禁用投诉入口</li>
+            </ul>
+
+            <h3>2.8 法律咨询管理</h3>
+            <ul>
+                <li>咨询记录列表</li>
+                <li>咨询详情查看</li>
+                <li>咨询状态管理</li>
+                <li>用户筛选</li>
+                <li>日期筛选</li>
+            </ul>
+
+            <h3>2.9 车辆管理</h3>
+            <ul>
+                <li>车辆列表</li>
+                <li>添加车辆</li>
+                <li>编辑车辆</li>
+                <li>删除车辆</li>
+                <li>启用/禁用车辆</li>
+            </ul>
+
+            <h3>2.10 系统设置</h3>
+            <ul>
+                <li>基础设置</li>
+                <li>密码修改</li>
+            </ul>
+        </div>
+
+        <div class="section" id="功能优先级">
+            <h2>3. 功能优先级</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>优先级</th>
+                        <th>功能模块</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>P0</td>
+                        <td>登录、用户管理、里程管理、收支管理</td>
+                        <td>核心功能，必须实现</td>
+                    </tr>
+                    <tr>
+                        <td>P1</td>
+                        <td>充电站管理、车辆管理、数据统计</td>
+                        <td>重要功能，优先实现</td>
+                    </tr>
+                    <tr>
+                        <td>P2</td>
+                        <td>投诉管理、法律咨询、AI建议</td>
+                        <td>增强功能，按需实现</td>
+                    </tr>
+                    <tr>
+                        <td>P3</td>
+                        <td>个人中心、设置页面、系统设置</td>
+                        <td>辅助功能，后续实现</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight">
+                <p><strong>优先级说明：</strong></p>
+                <ul>
+                    <li><strong>P0</strong>: 核心功能，必须在第一版本实现</li>
+                    <li><strong>P1</strong>: 重要功能，优先在第一版本实现</li>
+                    <li><strong>P2</strong>: 增强功能，根据资源和时间安排实现</li>
+                    <li><strong>P3</strong>: 辅助功能，可以在后续版本实现</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>总结</h2>
+            
+            <p>本文档列出了网约车司机助手项目的所有功能模块和功能点，包括APP端和管理后台的功能清单，以及功能优先级的划分。</p>
+            
+            <p><strong>最后更新</strong>: 2026-03-24</p>
+        </div>
+    </div>
+</body>
+</html>

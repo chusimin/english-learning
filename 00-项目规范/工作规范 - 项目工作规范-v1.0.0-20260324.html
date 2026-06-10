@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作规范</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #2d2d2d;
+            --accent: #4a4a4a;
+            --success: #5a5a5a;
+            --warning: #6b6b6b;
+            --info: #7a7a7a;
+            --light: #f5f5f5;
+            --dark: #0d0d0d;
+            --gradient: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3d3d3d 100%);
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--gradient);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: rgba(26, 32, 45, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        .header .subtitle {
+            font-size: 18px;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+        .header .meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        .section {
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            font-size: 28px;
+            color: #ffffff;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(74, 158, 255, 0.3);
+            padding-bottom: 15px;
+        }
+        .section h3 {
+            font-size: 22px;
+            color: #4a9eff;
+            margin: 25px 0 15px 0;
+        }
+        .section h4 {
+            font-size: 18px;
+            color: #ffffff;
+            margin: 20px 0 10px 0;
+        }
+        .section p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .highlight {
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.2) 0%, rgba(74, 158, 255, 0.1) 100%);
+            border-left: 4px solid #4a9eff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight strong {
+            color: #4a9eff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        th {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: #ffffff;
+            font-weight: bold;
+        }
+        tr:hover td {
+            background: rgba(74, 158, 255, 0.1);
+        }
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            color: #d0d0d0;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #4a9eff;
+        }
+        pre {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid rgba(74, 158, 255, 0.3);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: #e0e0e0;
+        }
+        .toc {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .toc h3 {
+            color: #4a9eff;
+            margin-bottom: 15px;
+        }
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 8px 0;
+        }
+        .toc a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .toc a:hover {
+            color: #4a9eff;
+        }
+        @media (max-width: 768px) {
+            .header, .section {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .section h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>网约车司机助手 - 工作规范</h1>
+            <div class="subtitle">开发与协作工作规范</div>
+            <div class="meta">
+                <span>文档版本：V1.0.0</span>
+                <span>发布日期：2026年3月24日</span>
+                <span>文档类型：项目文档</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="toc">
+                <h3>目录</h3>
+                <ul>
+                    <li><a href="#代码规范">1. 代码规范</a></li>
+                    <li><a href="#开发规范">2. 开发规范</a></li>
+                    <li><a href="#测试规范">3. 测试规范</a></li>
+                    <li><a href="#文档规范">4. 文档规范</a></li>
+                    <li><a href="#协作规范">5. 协作规范</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="代码规范">
+            <h2>1. 代码规范</h2>
+            
+            <h3>1.1 命名规范</h3>
+            
+            <h4>文件命名</h4>
+            <ul>
+                <li>HTML文件：使用小写字母和连字符，如 <code>admin-dashboard.html</code></li>
+                <li>CSS文件：使用小写字母和连字符，如 <code>style.css</code></li>
+                <li>JS文件：使用小写字母和连字符，如 <code>app.js</code></li>
+                <li>图片文件：使用小写字母和连字符，如 <code>logo.png</code></li>
+            </ul>
+
+            <h4>变量命名</h4>
+            <ul>
+                <li>JavaScript：使用驼峰命名法，如 <code>userName</code>, <code>getUserInfo()</code></li>
+                <li>CSS类名：使用短横线命名法，如 <code>.user-list</code>, <code>.chat-message</code></li>
+                <li>常量：使用全大写字母和下划线，如 <code>MAX_RETRY_COUNT</code>, <code>API_BASE_URL</code></li>
+            </ul>
+
+            <h4>函数命名</h4>
+            <ul>
+                <li>使用动词开头，如 <code>getUserInfo()</code>, <code>sendMessage()</code>, <code>calculateMileage()</code></li>
+                <li>返回布尔值的函数以 <code>is</code>、<code>has</code>、<code>can</code> 开头</li>
+                <li>获取数据的函数以 <code>get</code> 开头</li>
+                <li>设置数据的函数以 <code>set</code> 开头</li>
+            </ul>
+
+            <h3>1.2 代码格式</h3>
+            
+            <h4>缩进</h4>
+            <ul>
+                <li>使用4个空格缩进</li>
+                <li>不使用Tab缩进</li>
+            </ul>
+
+            <h4>换行</h4>
+            <ul>
+                <li>每行代码不超过120字符</li>
+                <li>适当换行，保持代码可读性</li>
+            </ul>
+
+            <h4>注释</h4>
+            <ul>
+                <li>函数必须添加注释说明功能</li>
+                <li>复杂逻辑必须添加注释说明</li>
+                <li>重要业务逻辑必须添加注释</li>
+            </ul>
+        </div>
+
+        <div class="section" id="开发规范">
+            <h2>2. 开发规范</h2>
+            
+            <h3>2.1 APP端开发</h3>
+            
+            <h4>技术要求</h4>
+            <ul>
+                <li>使用原生语言开发（Android原生）</li>
+                <li>获取手机端最底层定位功能</li>
+                <li>不使用套壳开发，避免性能问题</li>
+                <li>遵循Material Design设计规范</li>
+            </ul>
+
+            <h4>功能要求</h4>
+            <ul>
+                <li>所有功能必须按原型实现</li>
+                <li>数据交互必须实时</li>
+                <li>页面跳转必须流畅</li>
+                <li>表单验证必须完整</li>
+                <li>错误提示必须友好</li>
+            </ul>
+
+            <h4>性能要求</h4>
+            <ul>
+                <li>页面加载时间 < 2秒</li>
+                <li>交互响应时间 < 300ms</li>
+                <li>无明显卡顿现象</li>
+                <li>无内存泄漏</li>
+            </ul>
+
+            <h3>2.2 管理后台开发</h3>
+            
+            <h4>技术要求</h4>
+            <ul>
+                <li>使用HTML/CSS/JavaScript开发</li>
+                <li>响应式设计，适配不同屏幕</li>
+                <li>浏览器兼容性（Chrome、Safari、Firefox）</li>
+            </ul>
+
+            <h4>功能要求</h4>
+            <ul>
+                <li>所有功能必须按原型实现</li>
+                <li>数据交互必须实时</li>
+                <li>表单验证必须完整</li>
+                <li>错误提示必须友好</li>
+                <li>登录验证码功能（3次错误后显示）</li>
+            </ul>
+
+            <h4>性能要求</h4>
+            <ul>
+                <li>页面加载时间 < 2秒</li>
+                <li>交互响应时间 < 300ms</li>
+                <li>无明显卡顿现象</li>
+                <li>无内存泄漏</li>
+            </ul>
+
+            <h3>2.3 后端API开发</h3>
+            
+            <h4>技术要求</h4>
+            <ul>
+                <li>使用Node.js + Express.js框架</li>
+                <li>使用SQLite数据库</li>
+                <li>使用JWT认证</li>
+                <li>遵循RESTful API设计规范</li>
+            </ul>
+
+            <h4>功能要求</h4>
+            <ul>
+                <li>所有接口必须按API文档实现</li>
+                <li>数据验证必须完整</li>
+                <li>错误处理必须完善</li>
+                <li>接口文档必须更新</li>
+            </ul>
+
+            <h4>性能要求</h4>
+            <ul>
+                <li>接口响应时间 < 500ms</li>
+                <li>支持并发用户数 > 1000</li>
+                <li>系统可用性 > 99.5%</li>
+            </ul>
+        </div>
+
+        <div class="section" id="测试规范">
+            <h2>3. 测试规范</h2>
+            
+            <h3>3.1 测试流程</h3>
+            <ol>
+                <li>单元测试：开发完成后进行单元测试</li>
+                <li>集成测试：模块集成后进行集成测试</li>
+                <li>系统测试：系统完成后进行系统测试</li>
+                <li>验收测试：交付前进行验收测试</li>
+            </ol>
+
+            <h3>3.2 测试标准</h3>
+            <ul>
+                <li>所有功能必须通过测试用例</li>
+                <li>无严重缺陷</li>
+                <li>一般缺陷 < 5个</li>
+                <li>轻微缺陷 < 10个</li>
+            </ul>
+
+            <h3>3.3 缺陷管理</h3>
+            <ul>
+                <li>缺陷必须及时记录</li>
+                <li>缺陷必须及时修复</li>
+                <li>缺陷必须回归测试</li>
+                <li>缺陷必须关闭确认</li>
+            </ul>
+        </div>
+
+        <div class="section" id="文档规范">
+            <h2>4. 文档规范</h2>
+            
+            <h3>4.1 文档格式</h3>
+            <ul>
+                <li>所有文档必须有Markdown版本</li>
+                <li>所有文档必须有HTML版本</li>
+                <li>文档命名必须包含版本号和日期</li>
+                <li>文档内容必须清晰完整</li>
+            </ul>
+
+            <h3>4.2 文档更新</h3>
+            <ul>
+                <li>文档变更必须记录版本号</li>
+                <li>文档变更必须记录变更内容</li>
+                <li>文档变更必须通知相关人员</li>
+                <li>文档变更必须归档保存</li>
+            </ul>
+        </div>
+
+        <div class="section" id="协作规范">
+            <h2>5. 协作规范</h2>
+            
+            <h3>5.1 沟通规范</h3>
+            <ul>
+                <li>重要事项必须书面沟通</li>
+                <li>紧急事项可以口头沟通后书面确认</li>
+                <li>跨部门协作必须抄送相关人员</li>
+                <li>问题反馈必须及时响应</li>
+            </ul>
+
+            <h3>5.2 代码提交</h3>
+            <ul>
+                <li>代码提交前必须自测</li>
+                <li>代码提交必须写清楚提交说明</li>
+                <li>代码提交必须通过代码审查</li>
+                <li>代码提交必须及时合并</li>
+            </ul>
+
+            <h3>5.3 任务分配</h3>
+            <ul>
+                <li>任务必须明确分配给具体人员</li>
+                <li>任务必须明确截止时间</li>
+                <li>任务必须明确验收标准</li>
+                <li>任务必须及时反馈进度</li>
+            </ul>
+
+            <div class="highlight">
+                <p><strong>重要提醒：</strong></p>
+                <ul>
+                    <li>所有规范必须严格遵守</li>
+                    <li>规范变更必须提前通知</li>
+                    <li>规范执行必须定期检查</li>
+                    <li>规范问题必须及时反馈</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>总结</h2>
+            
+            <p>本文档详细描述了网约车司机助手项目的代码规范、开发规范、测试规范、文档规范和协作规范。所有团队成员必须严格遵守这些规范，确保项目高质量按时交付。</p>
+            
+            <p><strong>最后更新</strong>: 2026-03-24</p>
+        </div>
+    </div>
+</body>
+</html>

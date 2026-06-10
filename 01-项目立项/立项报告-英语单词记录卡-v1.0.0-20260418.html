@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语单词记录卡 - 项目立项报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4a9eff',
+                        secondary: '#66bb6a',
+                        warning: '#ffa726',
+                        danger: '#ef5350',
+                        info: '#26c6da',
+                        dark: '#263238',
+                        light: '#f5f5f5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        };
+    </script>
+    <style>
+        .content-auto {
+            content-visibility: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- 头部 -->
+        <header class="bg-white rounded-lg shadow p-8 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-primary mb-2">英语单词记录卡</h1>
+                    <h2 class="text-xl text-gray-600">项目立项报告</h2>
+                </div>
+                <div class="mt-4 md:mt-0 text-right">
+                    <p class="text-sm text-gray-600">创建时间：2026-04-18</p>
+                    <p class="text-sm text-gray-600">版本：v1.0.0</p>
+                    <p class="text-sm text-gray-600">维护人：EssenSong</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 项目背景与意义 -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-dark border-b border-gray-200 pb-2">
+                <i class="fa fa-lightbulb-o mr-2 text-primary"></i>
+                项目背景与意义
+            </h2>
+            
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">1.1 项目背景</h3>
+                <p class="text-gray-700 mb-4">
+                    在当今全球化的时代，英语作为国际通用语言，其重要性日益凸显。然而，传统的单词学习方法存在诸多痛点：
+                </p>
+                <ul class="list-disc pl-6 text-gray-700 mb-4">
+                    <li class="mb-2"><strong>记忆效率低</strong>：死记硬背，缺乏语境，容易遗忘</li>
+                    <li class="mb-2"><strong>学习动力不足</strong>：枯燥乏味，难以坚持</li>
+                    <li class="mb-2"><strong>缺乏个性化</strong>：千篇一律的学习内容，无法满足不同用户的需求</li>
+                    <li class="mb-2"><strong>复习机制不科学</strong>：没有基于记忆曲线的智能复习</li>
+                </ul>
+                <p class="text-gray-700">
+                    基于此，我们提出开发一款英语单词记录卡产品，通过场景化记忆、智能复习算法和游戏化激励，帮助用户高效掌握英语单词。
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-dark">1.2 项目意义</h3>
+                <ul class="list-disc pl-6 text-gray-700">
+                    <li class="mb-2"><strong>提升学习效率</strong>：通过智能算法和场景化记忆，提高单词记忆效率</li>
+                    <li class="mb-2"><strong>增强学习动力</strong>：通过游戏化设计和社交功能，增加学习趣味性</li>
+                    <li class="mb-2"><strong>个性化学习</strong>：根据用户水平和需求，提供定制化的学习内容</li>
+                    <li class="mb-2"><strong>构建学习生态</strong>：形成完整的学习闭环，从学习到复习再到应用</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 项目概述 -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-dark border-b border-gray-200 pb-2">
+                <i class="fa fa-file-text-o mr-2 text-primary"></i>
+                项目概述
+            </h2>
+            
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">2.1 项目名称</h3>
+                <p class="text-gray-700">英语单词记录卡</p>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">2.2 项目目标</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-2">短期目标（3个月）</h4>
+                        <ul class="list-disc pl-5 text-gray-700 text-sm">
+                            <li class="mb-1">完成MVP版本开发并上线</li>
+                            <li class="mb-1">获取首批种子用户1000人</li>
+                            <li class="mb-1">用户次日留存率达到40%以上</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-secondary mb-2">中期目标（6个月）</h4>
+                        <ul class="list-disc pl-5 text-gray-700 text-sm">
+                            <li class="mb-1">用户规模达到10万</li>
+                            <li class="mb-1">日活跃用户（DAU）达到1万</li>
+                            <li class="mb-1">用户7日留存率达到25%以上</li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-4">
+                        <h4 class="font-semibold text-purple-600 mb-2">长期目标（12个月）</h4>
+                        <ul class="list-disc pl-5 text-gray-700 text-sm">
+                            <li class="mb-1">用户规模达到50万</li>
+                            <li class="mb-1">建立完整的词库体系</li>
+                            <li class="mb-1">探索商业化变现模式，实现盈利</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">2.3 产品定位</h3>
+                <p class="text-gray-700">
+                    <strong>英语单词记录卡</strong>是一款专注于英语单词学习的智能应用，通过<strong>场景化记忆</strong>、<strong>智能复习算法</strong>和<strong>游戏化激励</strong>三大核心特色，帮助用户在碎片化时间内高效记忆单词，解决传统单词学习"记不住、忘得快、没动力"的痛点。
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-dark">2.4 目标用户</h3>
+                <ul class="list-disc pl-6 text-gray-700">
+                    <li class="mb-2"><strong>学生群体</strong>：需要备考四六级、考研、托福、雅思等考试的学生</li>
+                    <li class="mb-2"><strong>职场人士</strong>：需要提升英语能力的职场白领</li>
+                    <li class="mb-2"><strong>英语爱好者</strong>：希望提高英语水平的普通用户</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 技术方案 -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-dark border-b border-gray-200 pb-2">
+                <i class="fa fa-cogs mr-2 text-primary"></i>
+                技术方案
+            </h2>
+            
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">3.1 技术架构</h3>
+                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                    <pre class="text-sm text-gray-700 overflow-x-auto">
+┌─────────────────────────────────────────────────────────┐
+│                        前端层                          │
+│  微信小程序 + 管理后台Web端                          │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│                       API网关层                        │
+│  认证鉴权 + 流量控制 + 日志监控                        │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│                     后端服务层（Node.js + Express）        │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐  │
+│  │ 用户服务     │ │ 学习服务     │ │ 词库服务     │  │
+│  │ (用户管理)   │ │ (学习逻辑)   │ │ (单词管理)   │  │
+│  └─────────────┘ └─────────────┘ └─────────────┘  │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│                      基础设施层                        │
+│  SQLite + Redis + 阿里云OSS + 第三方API            │
+└─────────────────────────────────────────────────────────┘
+                    </pre>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">3.2 技术栈选择</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr class="hover:bg-gray-50">
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">类别</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">技术</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">版本</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">选型理由</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">前端</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">微信小程序</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">-</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">基于微信生态，用户基数大，获客成本低</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">前端</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">HTML5 + Tailwind CSS</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">-</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">管理后台Web端开发，响应式设计</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">后端</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Node.js + Express</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">v18.0+</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">轻量级，适合快速开发，生态丰富</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">数据库</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">SQLite</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">v3.40+</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">轻量级，适合初期开发和部署</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">缓存</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Redis</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">v7.0+</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">用于缓存热点数据和管理Session</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">存储</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">阿里云OSS</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">-</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">存储用户头像、单词音频等静态资源</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">认证</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">JWT</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">-</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">无状态认证，便于水平扩展</td>
+                            </tr>
+                        </tbody>
+                    </min-w-full divide-y divide-gray-200>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-dark">3.3 核心功能模块</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-2">用户模块</h4>
+                        <ul class="list-disc pl-5 text-gray-700 text-sm">
+                            <li class="mb-1">微信登录：无需注册，微信授权即可使用</li>
+                            <li class="mb-1">个人中心：查看和管理个人信息、学习数据、VIP状态</li>
+                            <li class="mb-1">学习设置：设置每日学习目标、学习提醒等</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-secondary mb-2">词库模块</h4>
+                        <ul class="list-disc pl-5 text-gray-700 text-sm">
+                            <li class="mb-1">词库选择：提供多种标准化词库</li>
+                            <li class="mb-1">词库详情：查看词库信息和学习进度</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-warning mb-2">学习模块</h4>
+                        <ul class="list-disc pl-5 text-gray-700 text-sm">
+                            <li class="mb-1">单词学习：卡片式学习，包括单词、音标、释义、例句、发音</li>
+                            <li class="mb-1">智能复习：基于艾宾浩斯遗忘曲线的智能复习算法</li>
+                            <li class="mb-1">发音评测：AI语音评分，提升口语能力</li>
+                            <li class="mb-1">陌生人对战：与陌生人对战，赢取积分</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-danger mb-2">激励与社交模块</h4>
+                        <ul class="list-disc pl-5 text-gray-700 text-sm">
+                            <li class="mb-1">学习打卡：每日完成学习目标后打卡，连续打卡获得奖励</li>
+                            <li class="mb-1">成就系统：完成特定任务获得成就</li>
+                            <li class="mb-1">排行榜：激发用户竞争意识</li>
+                            <li class="mb-1">分享功能：分享学习成果到微信好友/朋友圈</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 市场分析 -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-dark border-b border-gray-200 pb-2">
+                <i class="fa fa-line-chart mr-2 text-primary"></i>
+                市场分析
+            </h2>
+            
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">4.1 市场规模</h3>
+                <ul class="list-disc pl-6 text-gray-700">
+                    <li class="mb-2"><strong>中国英语学习者数量</strong>：超过4亿人</li>
+                    <li class="mb-2"><strong>在线英语学习市场规模</strong>：2025年达到800亿元，年增长率15%</li>
+                    <li class="mb-2"><strong>移动学习用户占比</strong>：超过70%，年增长率20%</li>
+                </ul>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">4.2 竞争分析</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr class="hover:bg-gray-50">
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">竞品</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">优势</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">劣势</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">百词斩</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">词库丰富，界面美观</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">收费项目多，学习模式单一</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">扇贝单词</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">内容质量高，有社区功能</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">界面较复杂，学习趣味性不足</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">墨墨背单词</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">智能算法强，记忆效果好</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">单词量限制，需要付费解锁</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">不背单词</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">真实语境例句，界面简洁</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">功能相对简单，社交性不足</td>
+                            </tr>
+                        </tbody>
+                    </min-w-full divide-y divide-gray-200>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-dark">4.3 市场机会</h3>
+                <ul class="list-disc pl-6 text-gray-700">
+                    <li class="mb-2"><strong>差异化优势</strong>：结合场景化记忆、智能复习和游戏化激励，打造独特的学习体验</li>
+                    <li class="mb-2"><strong>微信生态</strong>：利用微信小程序的社交属性，实现病毒式传播</li>
+                    <li class="mb-2"><strong>碎片化学习</strong>：满足用户在通勤、午休等碎片化时间的学习需求</li>
+                    <li class="mb-2"><strong>个性化推荐</strong>：基于用户学习数据，提供定制化的学习内容</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 财务规划 -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-dark border-b border-gray-200 pb-2">
+                <i class="fa fa-money mr-2 text-primary"></i>
+                财务规划
+            </h2>
+            
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">5.1 投资预算（首年）</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr class="hover:bg-gray-50">
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">项目</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">金额（万元）</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">研发成本</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">80</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">团队4人×3个月×2万/人/月</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">- 产品团队</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">15</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1人×1.5万/月×10个月</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">- 前端团队</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">30</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2人×1.5万/月×10个月</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">- 后端团队</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">25</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2人×1.25万/月×10个月</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">- 测试团队</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1人×1万/月×10个月</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">服务器与云服务</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">首年阿里云ECS+存储+带宽</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">市场推广</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">20</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">微信生态推广+线上投放</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">办公与行政</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">办公场地+基础设备</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">预备金（10%）</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">12</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">风险储备</td>
+                            </tr>
+                            <tr class="bg-gray-50 font-semibold">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">合计</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">122</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"></td>
+                            </tr>
+                        </tbody>
+                    </min-w-full divide-y divide-gray-200>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">5.2 收入预测（3年）</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr class="hover:bg-gray-50">
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">收入来源</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">定价策略</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">首年目标</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">第2年</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">第3年</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">VIP会员</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">月度：15元；年度：120元</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5万×80元=400万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">20万×100元=2000万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">50万×120元=6000万</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">广告收入</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">小程序内广告</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">50万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">150万</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">词库付费</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">专业词库：20-50元</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">20万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">80万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">200万</td>
+                            </tr>
+                            <tr class="bg-gray-50 font-semibold">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">合计</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">-</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">430万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2130万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">6350万</td>
+                            </tr>
+                        </tbody>
+                    </min-w-full divide-y divide-gray-200>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">5.3 财务指标</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr class="hover:bg-gray-50">
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">指标</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">第1年</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">第2年</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">第3年</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">营收</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">430万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2130万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">6350万</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">毛利（90%）</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">387万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1917万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5715万</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">净利润</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">267万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1727万</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5425万</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">毛利率</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">90%</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">90%</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">90%</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ROI</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">120%</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">916%</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2153%</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">投资回收期</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10个月</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">-</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">-</td>
+                            </tr>
+                        </tbody>
+                    </min-w-full divide-y divide-gray-200>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-dark">5.4 盈亏平衡分析</h3>
+                <ul class="list-disc pl-6 text-gray-700">
+                    <li class="mb-2"><strong>盈亏平衡点</strong>：月营收≈10万元（覆盖月均成本10万）</li>
+                    <li class="mb-2"><strong>达成时间</strong>：预计第4个月</li>
+                    <li class="mb-2"><strong>关键假设</strong>：
+                        <ul class="list-circle pl-6 text-gray-700">
+                            <li class="mb-1">用户流失率≤20%/年</li>
+                            <li class="mb-1">新用户获取成本≤3元/人</li>
+                            <li class="mb-1">用户ARPU值年增长率≥15%</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 项目实施计划 -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-dark border-b border-gray-200 pb-2">
+                <i class="fa fa-calendar mr-2 text-primary"></i>
+                项目实施计划
+            </h2>
+            
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-dark">6.1 里程碑规划</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr class="hover:bg-gray-50">
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">阶段</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">时间</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">交付物</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">关键指标</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">需求确认</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Week 1-2</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">PRD文档、技术方案</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">完成需求分析</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">设计阶段</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Week 3-4</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">UI/UX设计稿、原型</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">完成设计评审</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">开发阶段</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Week 5-8</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">小程序端、管理后台、后端API</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">完成功能开发</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">测试阶段</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Week 9-10</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">测试报告、缺陷修复</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">通过所有测试用例</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">上线发布</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Week 11-12</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">上线版本、运营计划</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">成功上线</td>
+                            </tr>
+                        </tbody>
+                    </min-w-full divide-y divide-gray-200>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-dark">6.2 团队组建</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr class="hover:bg-gray-50">
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">角色</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">人数</th>
+                                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">职责</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">产品经理</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">需求分析、项目管理</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">前端工程师</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">小程序开发、管理后台开发</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">后端工程师</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">后端API开发、数据库设计</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">测试工程师</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">功能测试、性能测试</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">运营专员</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">用户运营、市场推广</td>
+                            </tr>
+                        </tbody>
+                    </min-w-full divide-y divide-gray-200>
+                </div>
+            </div>
+        </section>
+
+        <!-- 风险评估与应对策略 -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-dark border-b border-gray-200 pb-2">
+                <i class="fa fa-exclamation-triangle mr-2 text-primary"></i>
+                风险评估与应对策略
+            </h2>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                        <tr>
+                            <th>风险类型</th>
+                            <th>风险描述</th>
+                            <th>发生概率</th>
+                            <th>影响程度</th>
+                            <th>应对策略</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>技术风险</td>
+                            <td>智能复习算法效果不佳</td>
+                            <td>中</td>
+                            <td>高</td>
+                            <td>1. 参考成熟算法模型<br>2. 进行用户测试优化<br>3. 持续迭代算法</td>
+                        </tr>
+                        <tr>
+                            <td>市场风险</td>
+                            <td>用户获取成本超预算</td>
+                            <td>高</td>
+                            <td>中</td>
+                            <td>1. 聚焦微信生态获客<br>2. 利用社交裂变降低成本<br>3. 精准投放提高转化</td>
+                        </tr>
+                        <tr>
+                            <td>竞争风险</td>
+                            <td>竞品快速跟进</td>
+                            <td>中</td>
+                            <td>中</td>
+                            <td>1. 快速建立功能壁垒<br>2. 持续创新保持领先<br>3. 构建用户生态提升粘性</td>
+                        </tr>
+                        <tr>
+                            <td>财务风险</td>
+                            <td>现金流断裂</td>
+                            <td>低</td>
+                            <td>高</td>
+                            <td>1. 严格控制研发节奏<br>2. 预留6个月运营资金<br>3. 探索多元化收入来源</td>
+                        </tr>
+                        <tr>
+                            <td>运营风险</td>
+                            <td>用户留存率低</td>
+                            <td>中</td>
+                            <td>高</td>
+                            <td>1. 优化产品体验<br>2. 建立激励机制<br>3. 定期举办活动提升活跃度</td>
+                        </tr>
+                    </tbody>
+                </min-w-full divide-y divide-gray-200>
+            </div>
+        </section>
+
+        <!-- 项目可行性分析 -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-dark border-b border-gray-200 pb-2">
+                <i class="fa fa-check-circle mr-2 text-primary"></i>
+                项目可行性分析
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-primary mb-2">技术可行性</h3>
+                    <ul class="list-disc pl-5 text-gray-700 text-sm">
+                        <li class="mb-1">技术栈成熟：采用Node.js、Express、SQLite等成熟技术</li>
+                        <li class="mb-1">算法可行：智能复习算法基于艾宾浩斯遗忘曲线</li>
+                        <li class="mb-1">开发周期合理：12周的开发周期，符合项目复杂度</li>
+                    </ul>
+                </div>
+                <div class="bg-green-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-secondary mb-2">市场可行性</h3>
+                    <ul class="list-disc pl-5 text-gray-700 text-sm">
+                        <li class="mb-1">需求明确：英语学习是刚需，市场规模大</li>
+                        <li class="mb-1">差异化优势：结合场景化记忆、智能复习和游戏化激励</li>
+                        <li class="mb-1">获客成本低：利用微信小程序的社交属性</li>
+                    </ul>
+                </div>
+                <div class="bg-purple-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-purple-600 mb-2">财务可行性</h3>
+                    <ul class="list-disc pl-5 text-gray-700 text-sm">
+                        <li class="mb-1">投资回报高：首年ROI达120%，投资回收期仅10个月</li>
+                        <li class="mb-1">盈利能力强：毛利率90%，净利润率62%（首年）</li>
+                        <li class="mb-1">现金流稳定：第4个月即可实现盈亏平衡</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-dark border-b border-gray-200 pb-2">
+                <i class="fa fa-envelope-o mr-2 text-primary"></i>
+                联系方式
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <ul class="text-gray-700">
+                        <li class="mb-2"><strong>项目负责人</strong>：EssenSong</li>
+                        <li class="mb-2"><strong>联系电话</strong>：138****8888</li>
+                        <li class="mb-2"><strong>邮箱</strong>：kevin@example.com</li>
+                        <li class="mb-2"><strong>项目地址</strong>：/Users/your-name/Documents/trae_projects/英语单词记录卡</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-primary mb-2">参考文档</h3>
+                    <ul class="list-disc pl-5 text-gray-700 text-sm">
+                        <li class="mb-1">《2025年中国在线教育行业白皮书》</li>
+                        <li class="mb-1">《英语学习用户需求调研报告》</li>
+                        <li class="mb-1">竞品功能对比分析表</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="bg-white rounded-lg shadow p-4 mt-8 text-center text-gray-600">
+            <p>维护人：EssenSong</p>
+            <p>最后更新：2026-04-18</p>
+            <p>版本：v1.0.0</p>
+        </footer>
+    </div>
+</body>
+</html>

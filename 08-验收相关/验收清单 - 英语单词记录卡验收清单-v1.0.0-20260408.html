@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语单词记录卡 - 验收清单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0A66C2 0%, #004182 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        
+        h2 {
+            color: #0A66C2;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E3F2FD;
+        }
+        
+        h3 {
+            color: #333;
+            font-size: 20px;
+            margin: 20px 0 15px 0;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 16px;
+            margin: 15px 0 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #0A66C2;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status-cell {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .checkbox {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #0A66C2;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .checkbox.checked::after {
+            content: "✓";
+            position: absolute;
+            top: -2px;
+            left: 2px;
+            color: #0A66C2;
+            font-weight: bold;
+        }
+        
+        .test-env {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .conclusion {
+            background: #E3F2FD;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .signature {
+            margin-top: 30px;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px 0;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>英语单词记录卡</h1>
+        <p class="subtitle">验收清单</p>
+    </header>
+    
+    <div class="container">
+        <!-- 功能验收 -->
+        <section class="section">
+            <h2>1. 功能验收</h2>
+            
+            <h3>1.1 学习模式</h3>
+            
+            <h4>1.1.1 语音模式</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>发音评测</td>
+                        <td>1. 系统能正确显示单词并播放标准发音<br>2. 录音功能正常工作<br>3. 发音评分准确<br>4. 显示发音建议</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>单词听写</td>
+                        <td>1. 系统能播放单词发音<br>2. 输入框能正确接收输入<br>3. 系统能正确判断拼写<br>4. 显示正确/错误结果</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>1.1.2 文字模式</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>单词选择</td>
+                        <td>1. 系统显示单词和多个选项<br>2. 用户能选择选项<br>3. 系统能正确判断答案<br>4. 显示正确/错误结果</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>单词填空</td>
+                        <td>1. 系统显示包含空白的句子<br>2. 输入框能正确接收输入<br>3. 系统能正确判断答案<br>4. 显示正确/错误结果</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>1.2 对战模式</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>匹配功能</td>
+                        <td>1. 能成功匹配对手<br>2. 匹配速度合理<br>3. 显示对手信息</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>对战过程</td>
+                        <td>1. 轮流出题功能正常<br>2. 答题判断准确<br>3. 实时显示得分<br>4. 10回合后显示最终结果</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>积分结算</td>
+                        <td>1. 胜利方获得积分<br>2. 失败方扣除积分<br>3. 积分更新准确</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>1.3 积分系统</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>每日打卡</td>
+                        <td>1. 打卡按钮正常显示<br>2. 打卡后获得5积分<br>3. 打卡状态正确记录</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>学习积分</td>
+                        <td>1. 完成10个单词后获得10积分<br>2. 积分更新及时</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>充值功能</td>
+                        <td>1. 充值页面正常显示<br>2. 支付流程顺畅<br>3. 积分到账准确</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>1.4 词库管理</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>内置词库</td>
+                        <td>1. 词库分类显示正常<br>2. 能选择词库进入学习<br>3. 词库内容完整</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>个人词库</td>
+                        <td>1. 能添加新单词<br>2. 能编辑现有单词<br>3. 能删除单词<br>4. 单词保存正确</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>1.5 学习进度</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>任务完成情况</td>
+                        <td>1. 显示每日学习任务<br>2. 任务完成状态更新准确</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>统计数据</td>
+                        <td>1. 显示学习时长<br>2. 显示单词掌握率<br>3. 数据计算准确</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>打卡记录</td>
+                        <td>1. 显示打卡历史<br>2. 显示连续打卡天数<br>3. 记录准确</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>1.6 个人中心</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>个人信息</td>
+                        <td>1. 显示个人信息<br>2. 能编辑个人信息<br>3. 信息保存正确</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>设置</td>
+                        <td>1. 通知设置正常<br>2. 声音设置正常<br>3. 字体大小调整正常<br>4. 清除缓存功能正常</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>1.7 管理后台</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>仪表盘</td>
+                        <td>1. 显示总用户数、单词总量、对战次数、充值收入等统计数据<br>2. 显示最近注册用户列表<br>3. 显示最近充值记录<br>4. 数据更新及时准确</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>用户管理</td>
+                        <td>1. 显示用户列表<br>2. 能查看用户详情<br>3. 能编辑用户信息<br>4. 能删除用户<br>5. 支持批量导入/导出功能</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>单词管理</td>
+                        <td>1. 显示单词列表<br>2. 能添加新单词<br>3. 能编辑现有单词<br>4. 能删除单词<br>5. 支持批量导入/导出功能</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>对战管理</td>
+                        <td>1. 显示对战记录<br>2. 能查看对战详情<br>3. 支持异常检测功能<br>4. 统计数据准确</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>充值管理</td>
+                        <td>1. 显示充值记录<br>2. 能查看充值详情<br>3. 支持充值统计功能<br>4. 处理退款功能正常</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>数据分析</td>
+                        <td>1. 显示日活跃用户、学习时长、对战次数、充值收入等实时数据<br>2. 显示用户增长趋势图表<br>3. 显示学习数据统计图表<br>4. 支持不同时间范围的数据查看</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>系统设置</td>
+                        <td>1. 基本设置（网站标题、联系邮箱、客服电话）<br>2. 积分设置（每日打卡、学习单词、对战胜利积分）<br>3. 设置保存功能正常</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 性能验收 -->
+        <section class="section">
+            <h2>2. 性能验收</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>启动速度</td>
+                        <td>应用启动时间不超过3秒</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>页面加载</td>
+                        <td>页面切换时间不超过1秒</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>响应速度</td>
+                        <td>点击操作响应时间不超过0.5秒</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>稳定性</td>
+                        <td>连续使用2小时无崩溃</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>内存使用</td>
+                        <td>内存占用不超过200MB</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 界面验收 -->
+        <section class="section">
+            <h2>3. 界面验收</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>设计风格</td>
+                        <td>符合商务风格，简约、质感</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>布局</td>
+                        <td>布局合理，层次分明</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>色彩</td>
+                        <td>色彩搭配协调，符合设计规范</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>字体</td>
+                        <td>字体清晰，大小合适</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>图标</td>
+                        <td>图标清晰，风格统一</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>动画</td>
+                        <td>动画流畅，过渡自然</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>响应式</td>
+                        <td>适配不同屏幕尺寸</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 兼容性验收 -->
+        <section class="section">
+            <h2>4. 兼容性验收</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>iOS</td>
+                        <td>在iOS 13+设备上正常运行</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Android</td>
+                        <td>在Android 6.0+设备上正常运行</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>浏览器</td>
+                        <td>在主流浏览器上正常运行</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 安全验收 -->
+        <section class="section">
+            <h2>5. 安全验收</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>数据加密</td>
+                        <td>用户数据和支付信息加密存储</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>认证授权</td>
+                        <td>登录认证安全，权限控制有效</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>输入验证</td>
+                        <td>客户端输入验证有效</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>XSS防护</td>
+                        <td>防止跨站脚本攻击</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>CSRF防护</td>
+                        <td>防止跨站请求伪造</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>API安全</td>
+                        <td>API密钥管理有效，请求频率限制有效</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 可用性验收 -->
+        <section class="section">
+            <h2>6. 可用性验收</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>易用性</td>
+                        <td>操作流程简单明了，用户容易理解</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>导航</td>
+                        <td>导航结构清晰，用户容易找到功能</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>反馈</td>
+                        <td>操作有明确的反馈，用户知道操作结果</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>帮助</td>
+                        <td>提供必要的帮助信息和提示</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>错误处理</td>
+                        <td>错误提示清晰，用户知道如何处理</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 文档验收 -->
+        <section class="section">
+            <h2>7. 文档验收</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>功能</th>
+                        <th>验收标准</th>
+                        <th>状态</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>需求文档</td>
+                        <td>文档完整，内容准确，符合要求</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>功能说明文档</td>
+                        <td>文档完整，内容准确，符合要求</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>用户手册</td>
+                        <td>文档完整，内容准确，符合要求</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>验收清单</td>
+                        <td>文档完整，内容准确，符合要求</td>
+                        <td class="status-cell">
+                            <div class="checkbox"></div> 通过
+                            <div class="checkbox"></div> 不通过
+                        </td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 测试环境 -->
+        <section class="section">
+            <h2>8. 测试环境</h2>
+            <div class="test-env">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>项目</th>
+                            <th>内容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>操作系统</td>
+                            <td>iOS 15.0+, Android 10.0+</td>
+                        </tr>
+                        <tr>
+                            <td>浏览器</td>
+                            <td>Chrome 90+, Safari 14+, Firefox 88+, Edge 90+</td>
+                        </tr>
+                        <tr>
+                            <td>网络环境</td>
+                            <td>WiFi, 4G, 5G</td>
+                        </tr>
+                        <tr>
+                            <td>设备类型</td>
+                            <td>手机, 平板</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- 验收结论 -->
+        <section class="section">
+            <h2>9. 验收结论</h2>
+            <div class="conclusion">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>项目</th>
+                            <th>状态</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>功能完整性</td>
+                            <td class="status-cell">
+                                <div class="checkbox"></div> 通过
+                                <div class="checkbox"></div> 不通过
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>性能稳定性</td>
+                            <td class="status-cell">
+                                <div class="checkbox"></div> 通过
+                                <div class="checkbox"></div> 不通过
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>界面美观性</td>
+                            <td class="status-cell">
+                                <div class="checkbox"></div> 通过
+                                <div class="checkbox"></div> 不通过
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>兼容性</td>
+                            <td class="status-cell">
+                                <div class="checkbox"></div> 通过
+                                <div class="checkbox"></div> 不通过
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>安全性</td>
+                            <td class="status-cell">
+                                <div class="checkbox"></div> 通过
+                                <div class="checkbox"></div> 不通过
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>可用性</td>
+                            <td class="status-cell">
+                                <div class="checkbox"></div> 通过
+                                <div class="checkbox"></div> 不通过
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>文档完整性</td>
+                            <td class="status-cell">
+                                <div class="checkbox"></div> 通过
+                                <div class="checkbox"></div> 不通过
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>总体结论</td>
+                            <td class="status-cell">
+                                <div class="checkbox"></div> 通过
+                                <div class="checkbox"></div> 不通过
+                            </td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- 验收人员 -->
+        <section class="section">
+            <h2>10. 验收人员</h2>
+            <div class="signature">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>角色</th>
+                            <th>签名</th>
+                            <th>日期</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td></td>
+                            <td>产品经理</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>开发工程师</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>测试工程师</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>UI设计师</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- 备注 -->
+        <section class="section">
+            <h2>11. 备注</h2>
+            <p></p>
+        </section>
+    </div>
+    
+    <footer>
+        <p>© 2026 英语单词记录卡 - 验收清单</p>
+    </footer>
+    
+    <script>
+        // 为复选框添加点击功能
+        document.querySelectorAll('.checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                // 移除同一行其他复选框的选中状态
+                const siblings = this.parentElement.querySelectorAll('.checkbox');
+                siblings.forEach(sibling => {
+                    sibling.classList.remove('checked');
+                });
+                // 选中当前复选框
+                this.classList.add('checked');
+            });
+        });
+    </script>
+</body>
+</html>

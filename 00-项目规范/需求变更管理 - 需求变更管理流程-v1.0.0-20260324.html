@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>需求变更管理流程</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #2d2d2d;
+            --accent: #4a4a4a;
+            --success: #5a5a5a;
+            --warning: #6b6b6b;
+            --info: #7a7a7a;
+            --light: #f5f5f5;
+            --dark: #0d0d0d;
+            --gradient: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3d3d3d 100%);
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--gradient);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: rgba(26, 32, 45, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        .header .subtitle {
+            font-size: 18px;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+        .header .meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        .section {
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            font-size: 28px;
+            color: #ffffff;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(74, 158, 255, 0.3);
+            padding-bottom: 15px;
+        }
+        .section h3 {
+            font-size: 22px;
+            color: #4a9eff;
+            margin: 25px 0 15px 0;
+        }
+        .section h4 {
+            font-size: 18px;
+            color: #ffffff;
+            margin: 20px 0 10px 0;
+        }
+        .section p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .highlight {
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.2) 0%, rgba(74, 158, 255, 0.1) 100%);
+            border-left: 4px solid #4a9eff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight strong {
+            color: #4a9eff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        th {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: #ffffff;
+            font-weight: bold;
+        }
+        tr:hover td {
+            background: rgba(74, 158, 255, 0.1);
+        }
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            color: #d0d0d0;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #4a9eff;
+        }
+        pre {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid rgba(74, 158, 255, 0.3);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: #e0e0e0;
+        }
+        .toc {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .toc h3 {
+            color: #4a9eff;
+            margin-bottom: 15px;
+        }
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 8px 0;
+        }
+        .toc a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .toc a:hover {
+            color: #4a9eff;
+        }
+        @media (max-width: 768px) {
+            .header, .section {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .section h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>网约车司机助手 - 需求变更管理流程</h1>
+            <div class="subtitle">需求变更管理规范与流程</div>
+            <div class="meta">
+                <span>文档版本：V1.0.0</span>
+                <span>发布日期：2026年3月24日</span>
+                <span>文档类型：项目文档</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="toc">
+                <h3>目录</h3>
+                <ul>
+                    <li><a href="#概述">1. 概述</a></li>
+                    <li><a href="#变更流程">2. 变更流程</a></li>
+                    <li><a href="#变更评估">3. 变更评估</a></li>
+                    <li><a href="#变更审批">4. 变更审批</a></li>
+                    <li><a href="#变更实施">5. 变更实施</a></li>
+                    <li><a href="#变更验证">6. 变更验证</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="概述">
+            <h2>1. 概述</h2>
+            
+            <p>需求变更管理流程是为了规范项目开发过程中的需求变更，确保变更的合理性、可行性和可控性，避免频繁变更影响项目进度和质量。</p>
+            
+            <div class="highlight">
+                <p><strong>变更原则：</strong></p>
+                <ul>
+                    <li>所有需求变更必须经过评估和审批</li>
+                    <li>变更必须明确变更原因和影响范围</li>
+                    <li>变更必须评估对进度、成本、质量的影响</li>
+                    <li>变更必须及时通知相关干系人</li>
+                    <li>变更必须记录和归档</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="变更流程">
+            <h2>2. 变更流程</h2>
+            
+            <h3>2.1 变更申请</h3>
+            <ol>
+                <li>变更发起人填写《需求变更申请表》</li>
+                <li>详细描述变更内容、变更原因、期望效果</li>
+                <li>提交给项目经理（文学哥）审批</li>
+            </ol>
+
+            <h3>2.2 变更评估</h3>
+            <ol>
+                <li>项目经理组织相关人员进行变更评估</li>
+                <li>评估变更的必要性和可行性</li>
+                <li>评估变更对进度、成本、质量的影响</li>
+                <li>评估变更的风险和应对措施</li>
+                <li>形成《需求变更评估报告》</li>
+            </ol>
+
+            <h3>2.3 变更审批</h3>
+            <ol>
+                <li>项目经理根据评估报告进行审批</li>
+                <li>审批通过后，变更正式生效</li>
+                <li>审批不通过，变更申请驳回</li>
+                <li>审批结果通知变更发起人和相关干系人</li>
+            </ol>
+
+            <h3>2.4 变更实施</h3>
+            <ol>
+                <li>项目经理更新项目计划和任务分工</li>
+                <li>相关开发人员按照新需求进行开发</li>
+                <li>测试人员更新测试用例</li>
+                <li>文档人员更新相关文档</li>
+            </ol>
+
+            <h3>2.5 变更验证</h3>
+            <ol>
+                <li>开发完成后进行功能测试</li>
+                <li>测试通过后进行验收测试</li>
+                <li>验收通过后，变更完成</li>
+                <li>变更记录归档保存</li>
+            </ol>
+        </div>
+
+        <div class="section" id="变更评估">
+            <h2>3. 变更评估</h2>
+            
+            <h3>3.1 评估维度</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>评估维度</th>
+                        <th>评估内容</th>
+                        <th>评估标准</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>必要性</td>
+                        <td>变更是否必要</td>
+                        <td>是否有明确的业务价值和用户需求</td>
+                    </tr>
+                    <tr>
+                        <td>可行性</td>
+                        <td>变更是否可行</td>
+                        <td>技术是否可行，资源是否充足</td>
+                    </tr>
+                    <tr>
+                        <td>进度影响</td>
+                        <td>变更对进度的影响</td>
+                        <td>是否影响项目里程碑，延期天数</td>
+                    </tr>
+                    <tr>
+                        <td>成本影响</td>
+                        <td>变更对成本的影响</td>
+                        <td>是否增加开发成本，增加金额</td>
+                    </tr>
+                    <tr>
+                        <td>质量影响</td>
+                        <td>变更对质量的影响</td>
+                        <td>是否影响系统稳定性，是否引入新风险</td>
+                    </tr>
+                    <tr>
+                        <td>风险分析</td>
+                        <td>变更的风险</td>
+                        <td>可能的风险和应对措施</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>3.2 评估结论</h3>
+            <ul>
+                <li><strong>同意变更</strong>：变更必要、可行、影响可控</li>
+                <li><strong>有条件同意</strong>：变更必要、可行、但需要调整计划或增加资源</li>
+                <li><strong>拒绝变更</strong>：变更不必要、不可行、或影响过大</li>
+            </ul>
+        </div>
+
+        <div class="section" id="变更审批">
+            <h2>4. 变更审批</h2>
+            
+            <h3>4.1 审批权限</h3>
+            <ul>
+                <li><strong>项目经理</strong>：文学哥，拥有最终审批权</li>
+                <li><strong>产品经理</strong>：EssenSong，负责变更评估和建议</li>
+                <li><strong>技术负责人</strong>：马东西，负责技术可行性评估</li>
+                <li><strong>测试负责人</strong>：高启强，负责测试影响评估</li>
+            </ul>
+
+            <h3>4.2 审批标准</h3>
+            <ul>
+                <li>变更符合项目目标和范围</li>
+                <li>变更技术可行且风险可控</li>
+                <li>变更对进度和成本影响可接受</li>
+                <li>变更有明确的业务价值</li>
+            </ul>
+
+            <h3>4.3 审批时限</h3>
+            <ul>
+                <li>变更申请提交后，3个工作日内完成评估</li>
+                <li>评估完成后，2个工作日内完成审批</li>
+                <li>紧急变更可加急处理，1个工作日内完成</li>
+            </ul>
+        </div>
+
+        <div class="section" id="变更实施">
+            <h2>5. 变更实施</h2>
+            
+            <h3>5.1 实施准备</h3>
+            <ul>
+                <li>更新项目计划和里程碑</li>
+                <li>更新任务分工和时间安排</li>
+                <li>更新相关文档（PRD、设计文档、技术文档）</li>
+                <li>通知相关干系人变更内容</li>
+            </ul>
+
+            <h3>5.2 实施过程</h3>
+            <ul>
+                <li>按照新的需求进行开发</li>
+                <li>及时反馈开发进度</li>
+                <li>遇到问题及时沟通</li>
+                <li>保证开发质量</li>
+            </ul>
+
+            <h3>5.3 实施监控</h3>
+            <ul>
+                <li>项目经理监控变更实施进度</li>
+                <li>定期检查变更实施情况</li>
+                <li>及时发现和解决问题</li>
+                <li>确保变更按时完成</li>
+            </ul>
+        </div>
+
+        <div class="section" id="变更验证">
+            <h2>6. 变更验证</h2>
+            
+            <h3>6.1 验证标准</h3>
+            <ul>
+                <li>变更功能按需求实现</li>
+                <li>变更功能测试通过</li>
+                <li>变更功能验收通过</li>
+                <li>相关文档已更新</li>
+                <li>变更记录已归档</li>
+            </ul>
+
+            <h3>6.2 验证流程</h3>
+            <ol>
+                <li>开发人员自测通过</li>
+                <li>测试人员功能测试通过</li>
+                <li>项目经理验收测试通过</li>
+                <li>变更正式关闭</li>
+            </ol>
+
+            <h3>6.3 变更记录</h3>
+            <ul>
+                <li>记录变更申请信息</li>
+                <li>记录变更评估报告</li>
+                <li>记录变更审批结果</li>
+                <li>记录变更实施情况</li>
+                <li>记录变更验证结果</li>
+            </ul>
+
+            <div class="highlight">
+                <p><strong>重要提醒：</strong></p>
+                <ul>
+                    <li>所有变更必须严格按照流程执行</li>
+                    <li>变更记录必须完整准确</li>
+                    <li>变更影响必须及时通知</li>
+                    <li>变更质量必须严格把关</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>总结</h2>
+            
+            <p>本文档详细描述了网约车司机助手项目的需求变更管理流程，包括变更流程、变更评估、变更审批、变更实施和变更验证等内容。所有团队成员必须严格遵守变更流程，确保项目可控和高质量交付。</p>
+            
+            <p><strong>最后更新</strong>: 2026-03-24</p>
+        </div>
+    </div>
+</body>
+</html>
